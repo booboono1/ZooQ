@@ -20,10 +20,10 @@ progress:
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-11-26)
+See: .planning/PROJECT.md (updated 2026-11-27)
 
 **Core value:** The EQ sounds right and never overruns the audio thread.
-**Current focus:** Phase 06 — T3 page (layout N)
+**Current focus:** Phase 7, sound-reactive animals
 
 ## Current Position
 
@@ -42,7 +42,9 @@ Decisions are logged in the PROJECT.md Key Decisions table. The ones that affect
 
 - Phase 5: a 500 ms hold is timed by the frame function, and the click that ends a hold is ignored
 - Phase 4: the declared cost is 80,000 cycles; the most measured is about 70k (fades), about 63k under normal use
-- Phase 6 input: layout N, line-drawn numerals, no response curve; the boards are EqN and EqO in the design canvas
+- Phase 6: the page text is our own cover masks from `gen_glyphs.py` (NUMERAL_STROKE 0.7), painted with `op1f_paint_mask`; v8 on the unit averages 1.15 ms a frame call
+- Phase 6: D-13 keeps the gain on kinds without gain; readouts last 1.5 s; Jonah kept all ten page defaults as previewed
+- Phase 7 input: the board EqO ("N with sound") in the design canvas is the sound-reactive version of layout N
 
 ### Pending Todos
 
@@ -53,6 +55,9 @@ None yet.
 - No pack effect's page opens from an `fx train` wagon, for every pack, not only this one (Phase 8)
 - Locally, `tools/build_all.py` builds `base.pack` 100 bytes off its kept value, so 3 tests in open-field's `tools/tests` fail on this Mac. CI matches. Suspected cause: the toolchain's open-xy commit
 - The spec doc still says "design only"
+- [Phase 6] Code review WR-01: an expired readout is never cleared, so it shows again after about 24.85 days with the page up. A one-line fix plus a test; still open (06-REVIEW-DISPOSITION.md)
+- [Phase 6] The base's cap of 64 gesture log lines hid the held and shift+click lines in the v8 log
+- Jonah's request: finer frequency turns with acceleration, for every band and type. Not yet in a phase
 
 ## Deferred Items
 
@@ -62,6 +67,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-27T03:25:04.413Z
+Last session: 2026-11-27
 Stopped at: Phase 06 complete, ready to plan Phase 7
-Resume file: .planning/phases/06-t3-page-layout-n/06-CONTEXT.md
+Resume file: None
