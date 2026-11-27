@@ -95,7 +95,32 @@ Plans:
   2. A boosted band's animal is visibly livelier; silent or disabled bands are still
   3. Metering adds a measured cost and the declared cycles still hold, with 0 overs in the log
   4. The frame time with the animals is measured on the unit
-**Plans**: TBD
+**Plans**: 7 plans
+Plans:
+**Wave 1**
+- [ ] 07-01-PLAN.md — Tracer: blue's sound moves our own whale end to end (metering in eq_block, one word a band, the reaction on now->ms, eq_animals_fill, generated masks, eq_paint_animals); the two-layer rasteriser, the whale's spray, the cover projection and its 4-bit remedy
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 07-02-PLAN.md — Metering tests N. to R. against the reference, bit-identical sound, the metering's cost line; version 9, the card, how the version moves, the new files and commands written down
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 07-03-PLAN.md — The main four on every band through the roster (tracer: ochre's tiger), the rabbit and the bird, the BIG pose; fall-off, cut compensation, finishing the loop, band off, effect off, gain growth, tuning line
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [ ] 07-04-PLAN.md — Blue's and ochre's swaps (tracer: HP 6 pops the elephant in): elephant, rhino, zebra, lion, bear, and the pop for every animal
+
+**Wave 5** *(blocked on Wave 4 completion)*
+- [ ] 07-05-PLAN.md — Grey's and red's swaps (tracer: the hedgehog): hedgehog, cat, squirrel, bat, butterfly; the generator enforces the whole roster
+
+**Wave 6** *(blocked on Wave 5 completion)*
+- [ ] 07-06-PLAN.md — Whole suite, PNG sheets of all 14 and the page states, Jonah approves the drawings and the settings of ours before any unit build (checkpoint)
+
+**Wave 7** *(blocked on Wave 6 completion)*
+- [ ] 07-07-PLAN.md — The v9 unit run by Jonah: the metering's cost, 0 overs, frame time, levels, what he saw, recorded (checkpoint)
+
+**Cross-cutting constraints:** <!-- gsd:generated -->
+- Every earlier check still passes and the pack builds with only op1f_* names
+
 **UI hint**: yes
 
 ### Phase 8: fx train hosting
@@ -121,5 +146,5 @@ Phases execute in numeric order: 6 → 7 → 8. Phase 8 could be pulled ahead, b
 | 4. Four bands | — | Complete | 2026-11-26 |
 | 5. Gestures | — | Complete | 2026-11-26 |
 | 6. T3 page (layout N) | 5/5 | Complete    | 2026-11-27 |
-| 7. Sound-reactive animals | 0/TBD | Not started | - |
+| 7. Sound-reactive animals | 0/7 | Planned | - |
 | 8. fx train hosting | 0/TBD | Not started | - |

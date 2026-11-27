@@ -582,19 +582,31 @@ Nothing in this phase tracks an outside library; the "state of the art" is the p
 | A10 | The base's title "eq" is near the top middle (y small), so nothing is painted above about y 60 | Pitfalls | Tests would pin the sprite extents to the reserved box with margins; the title's exact rows are not recorded in CONTEXT.md (only "right in the middle of the top of the screen") |
 | A11 | Anchoring feet to row 159 (just above the dashes) satisfies "stands on the line" | Pattern 4 | Jonah may want the feet on row 160 |
 
-## Open Questions
+## Open Questions (RESOLVED)
+
+Each question is resolved by the default the plans build. Each default is one constant or one condition, and Jonah
+confirms it, or changes it, at plan 07-06 (task 2, the item named), before any unit build. A change there is applied
+in plan 07-06 task 3, its check following the new rule.
 
 1. **OQ1: the whale's height.**
    - What we know: board O draws the whale at y 118 to 126, 34 px above the line; D-04 says ground animals stand on the line at y 160; the discussion log chose "Same spot, own footing" over "all on the line".
    - What's unclear: whether the whale (huge) should float, or stand like the elephant.
    - Recommendation: one constant; preview both; default to standing (D-04 literal) so a swap whale → elephant does not jump 40 px.
+   - **RESOLVED:** the whale stands on the line, `WHALE_LIFT = 0` in `gen_animals.py` (D-04 as written), built in plan 07-01; plan 07-06 renders the page at `WHALE_LIFT = 34` beside it, and Jonah confirms at plan 07-06 (item 2).
 2. **OQ2: whale's rest spout.** Board O's silent page frame has a small Y spout; the REST frame of its table does not. Recommendation: rest = no spout (the table's REST), the Y spout becomes strength 1's BUILD stem; confirm on the preview.
+   - **RESOLVED:** REST has no spout; board O's small Y spout is strength 1's BUILD stem (plan 07-01, task 2). Jonah confirms at plan 07-06 (item 3).
 3. **OQ3: D-06 reading.** Recommendation: compensate cut readings by 10^(|g|/20) on the frame side (Pitfall 1). Confirm with Jonah on the unit sounds: "does a −12 dB bell move its animal like a +12 dB one?"
+   - **RESOLVED:** a cut's reading is compensated by 10^(|g|/20) on the frame side (`EQ_COMP_Q8` in `eq_level_for`, plan 07-03), as D-06 reads ("a −12 dB bell moves its animal as much as +12 dB would"). Jonah confirms at plan 07-06 (item 4) and on the unit (plan 07-07, step 4).
 4. **OQ4: gain-big and motion.** Recommendation: while the readout shows (1.5 s), the animal stands in its enlarged still pose and does not react; it returns to the loop state at the end. Confirm on the preview.
+   - **RESOLVED:** the BIG pose stands still while the gain readout lives and the loop resumes after it (`eq_pose_now`, plan 07-03). Jonah confirms at plan 07-06 (item 5).
 5. **OQ5: pop on slope steps.** HP 6 to HP 12 and LP 6 to LP 12 keep the same animal (D-02). Recommendation: pop on every kind step for feedback (D-16 literal). Confirm.
+   - **RESOLVED:** every press+turn kind step pops, including HP 6 to HP 12 (D-16 as written; `eq_react_turn`, plan 07-04). Jonah confirms at plan 07-06 (item 6).
 6. **OQ6: byte budget.** Accept about 150 KB raw, or compress? Recommendation: accept if the generator's first run is within the 160,000 assert; otherwise trim and share, then pack.
+   - **RESOLVED:** the budget is 160,000 bytes, asserted by `gen_animals.py` on the total and on a projection for all 14 animals printed from the first animal drawn (plan 07-01), so a miss shows after one animal, not after the roster. The remedy is built and tested in plan 07-01: trim and share, then `COVER_BITS = 4` (two pixels a byte, unpacked by `eq_paint_animal`), applied in whichever plan the gate first refuses; the limit is never raised silently, and only a miss even at 4 bits goes to Jonah. He sees the final figure at plan 07-06 (item 7) as a report.
 7. **OQ7: stroke weight.** Board 1.5 px on every animal versus the page's lighter numerals (0.7). Recommendation: start at 1.5 and let Jonah tune `ANIMAL_STROKE` on the preview.
+   - **RESOLVED:** `ANIMAL_STROKE = 1.5` (plan 07-01). Jonah confirms or tunes it at plan 07-06 (item 1).
 8. **OQ8: which exact range of y is free for hops.** The reserved box is y 90 to 159; the rabbit at strength 3 reaches y about 85. Recommendation: allow y down to about 60 (nothing else is painted there), and assert it in a test.
+   - **RESOLVED:** hops and rears may reach row 60, and the S. checks assert every mask within rows 60 to 161 (plans 07-03 to 07-05). Jonah confirms at plan 07-06 (item 8).
 
 ## Environment Availability
 
