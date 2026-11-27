@@ -68,7 +68,7 @@ Phases 1–5 were done before GSD, as the handoff's steps 1–5. Each was built,
   2. An LFO on a band frequency moves its numeral live
   3. Gain, Q and type appear while changing and then dim; greyed gain and n/a Q show where they should; a disabled band is dimmed
   4. The page's frame time is logged on the unit and stays within the display's budget (target close to today's ~1 ms average)
-**Plans**: 2/5 plans executed
+**Plans**: 3/5 plans executed
 Plans:
 **Wave 1**
 - [x] 06-01-PLAN.md — Tracer: the four frequency numerals from our own glyph masks, end to end; text for every step; version 8
@@ -77,7 +77,7 @@ Plans:
 - [x] 06-02-PLAN.md — Corners at rest (labels, units, ground line) and the two off states
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 06-03-PLAN.md — Gain, Q and type readouts (resonance words in a medium face); D-13; about text and card remade
+- [x] 06-03-PLAN.md — Gain, Q and type readouts (resonance words in a medium face); D-13; about text and card remade
 
 **Wave 4** *(blocked on Wave 3 completion)*
 - [ ] 06-04-PLAN.md — Whole suite, previews, Jonah tunes the numerals' stroke weight and the defaults (checkpoint)
@@ -120,6 +120,6 @@ Phases execute in numeric order: 6 → 7 → 8. Phase 8 could be pulled ahead, b
 | 3. One band | — | Complete | 2026-11-26 |
 | 4. Four bands | — | Complete | 2026-11-26 |
 | 5. Gestures | — | Complete | 2026-11-26 |
-| 6. T3 page (layout N) | 2/5 | In Progress | - |
+| 6. T3 page (layout N) | 3/5 | In Progress | - |
 | 7. Sound-reactive animals | 0/TBD | Not started | - |
 | 8. fx train hosting | 0/TBD | Not started | - |
