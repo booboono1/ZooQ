@@ -42,17 +42,18 @@ Filled in by the planner from the plans. The requirement-to-test map is in `06-R
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
-| 06-01-01 | 01 | 1 | PAGE-01, PAGE-03 | — | N/A | tracer: Mac test + pack build | `python3.12 -I gen_glyphs.py && clang++ ... tests_page.cpp && /tmp/eq_page_tests`; `build3`; objdump UND (only `op1f_*`, `op1f_paint_mask` in, `op1f_paint_text` out); `--preview` | ❌ W0 (this task creates `gen_glyphs.py`, `eq_glyphs.h`, `eq_page.h`, `tests_page.cpp`) | ⬜ pending |
-| 06-01-02 | 01 | 1 | PAGE-01, PAGE-03 | — | N/A | unit (text for every step, placement, glyph shape) | `/tmp/eq_page_tests` ("T.", "L.", "G."); `clang++ -std=c++11 -Wall -Werror -fsyntax-only tests_page.cpp`; generator run twice + `cmp` | ✅ after 06-01-01 | ⬜ pending |
+| 06-01-01 | 01 | 1 | PAGE-01, PAGE-03 | — | N/A | tracer slice (type auto): Mac test + pack build | `python3.12 -I gen_glyphs.py && clang++ ... tests_page.cpp && /tmp/eq_page_tests`; `build3`; objdump UND (only `op1f_*`, `op1f_paint_mask` in, `op1f_paint_text` out); `--preview "$SCRATCH/p6-preview"`; `NUMERAL_STROKE` below 1.0 | ❌ W0 (this task creates `gen_glyphs.py`, `eq_glyphs.h`, `eq_page.h`, `tests_page.cpp`) | ⬜ pending |
+| 06-01-02 | 01 | 1 | PAGE-01, PAGE-03 | — | N/A | unit (text for every step, placement, glyph shape at `EQ_BIG_PEAK`) | `/tmp/eq_page_tests` ("T.", "L.", "G."); `clang++ -std=c++11 -Wall -Werror -fsyntax-only tests_page.cpp`; generator run twice + `cmp` | ✅ after 06-01-01 | ⬜ pending |
+| 06-01-03 | 01 | 1 | PAGE-01 | — | N/A | config + card + pack build | card remade, `grep -q '0x44524143, 64, 10, 8'`; `build3` + UND; greps on recipe.json (version 8, "30 to 494 Hz"), CLAUDE.md, TESTING.md | ✅ | ⬜ pending |
 | 06-02-01 | 02 | 2 | PAGE-01, PAGE-02 | — | N/A | unit (corners at rest, palette, adjacency, coverage) | gen + `/tmp/eq_page_tests` ("C.", "P.", "A.", "G."); c++11 guard | ✅ | ⬜ pending |
 | 06-02-02 | 02 | 2 | PAGE-05 | — | N/A | unit + pack build | `/tmp/eq_page_tests` ("O."); `build3` + UND; `publish_check --forms-only` | ✅ | ⬜ pending |
-| 06-03-01 | 03 | 3 | PAGE-04, PAGE-02 | — | N/A | unit (tdd) + card + pack build | `/tmp/eq_page_tests` ("R." gain, D-13, timer); card remade, `grep -q '0x44524143, 64, 10, 8'`; `build3` + UND | ✅ | ⬜ pending |
-| 06-03-02 | 03 | 3 | PAGE-04, PAGE-01 | — | N/A | unit (tdd) + pack build | gen + `/tmp/eq_page_tests` ("R." Q/type/pick, extended "A.", "P.") + c++11 guard; `build3` + UND | ✅ | ⬜ pending |
-| 06-04-01 | 04 | 4 | PAGE-01, PAGE-02, PAGE-04, PAGE-05 | — | N/A | full suite + previews | generator `cmp`, both test programs, c++11 guard; card v8 + `build3` + UND + `publish_check`; `--preview` + `sips` (22 PNG) | ✅ | ⬜ pending |
-| 06-04-02 | 04 | 4 | PAGE-01 | — | N/A | checkpoint:decision (Jonah: 30 px and the defaults) | — (manual, previews in the scratchpad) | — | ⬜ pending |
+| 06-03-01 | 03 | 3 | PAGE-04, PAGE-02 | — | N/A | unit (tdd) + card + pack build | `/tmp/eq_page_tests` ("R." gain, D-13, timer); card remade, still `0x44524143, 64, 10, 8` (no version bump); `build3` + UND | ✅ | ⬜ pending |
+| 06-03-02 | 03 | 3 | PAGE-04, PAGE-01 | — | N/A | unit (tdd) + pack build | gen + `/tmp/eq_page_tests` ("R." Q/type/pick, medium face, extended "A.", "P.") + c++11 guard; `EQ_COVER` at most 20,000 bytes; `build3` + UND | ✅ | ⬜ pending |
+| 06-04-01 | 04 | 4 | PAGE-01, PAGE-02, PAGE-04, PAGE-05 | — | N/A | full suite + previews | generator `cmp`, both test programs, c++11 guard; card v8 + `build3` + UND + `publish_check`; `--preview "$SCRATCH/p6-preview"` + `sips` (22 PNG); CONTEXT.md 494 Hz fix | ✅ | ⬜ pending |
+| 06-04-02 | 04 | 4 | PAGE-01 | — | N/A | checkpoint:decision (Jonah: the numerals' stroke weight first, then the defaults; sizes settled) | — (manual, previews in the scratchpad) | — | ⬜ pending |
 | 06-04-03 | 04 | 4 | PAGE-01 | — | N/A | unit + build | `/tmp/eq_page_tests` + `grep -c 'Page look (step 6' CONTEXT.md`; pack, card v8, `publish_check` | ✅ | ⬜ pending |
 | 06-05-01 | 05 | 5 | PAGE-06 | — | N/A | checkpoint:human-action (Jonah runs v8 on the unit) | — (manual, unit) | — | ⬜ pending |
-| 06-05-02 | 05 | 5 | PAGE-06, PAGE-03, PAGE-04, PAGE-05 | — | N/A | record + guard + human-check | `grep -c 'eq v8' CONTEXT.md`; `git status --porcelain` guard (no log in the checkout) | ✅ | ⬜ pending |
+| 06-05-02 | 05 | 5 | PAGE-06, PAGE-03, PAGE-04, PAGE-05 | — | N/A | record + guards + human-check | row-form `grep -c -E` on the CONTEXT.md v8 row (avg, sum, lines, least, most, share at 1 interval, refusals, cycles); `$SCRATCH/v8-log` outside any repository; `git status --porcelain` guard | ✅ | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
