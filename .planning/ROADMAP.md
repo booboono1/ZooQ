@@ -70,10 +70,19 @@ Phases 1–5 were done before GSD, as the handoff's steps 1–5. Each was built,
   4. The page's frame time is logged on the unit and stays within the display's budget (target close to today's ~1 ms average)
 **Plans**: 5 plans
 Plans:
+**Wave 1**
 - [ ] 06-01-PLAN.md — Tracer: the four frequency numerals from our own glyph masks, end to end; text for every step; version 8
+
+**Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 06-02-PLAN.md — Corners at rest (labels, units, ground line) and the two off states
+
+**Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 06-03-PLAN.md — Gain, Q and type readouts (resonance words in a medium face); D-13; about text and card remade
+
+**Wave 4** *(blocked on Wave 3 completion)*
 - [ ] 06-04-PLAN.md — Whole suite, previews, Jonah tunes the numerals' stroke weight and the defaults (checkpoint)
+
+**Wave 5** *(blocked on Wave 4 completion)*
 - [ ] 06-05-PLAN.md — The v8 unit run by Jonah, frame time and what he saw, recorded (checkpoint)
 **UI hint**: yes (read the design boards first: EqN and EqO)
 
