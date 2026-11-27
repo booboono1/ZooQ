@@ -25,7 +25,7 @@
 
 ### T3 page
 
-- [ ] **PAGE-01**: The page uses layout N: one corner per band (blue top left, ochre bottom left, grey top right, red bottom right), each showing its frequency as a large thin numeral drawn from lines, with a small coloured unit label (Hz or kHz)
+- [ ] **PAGE-01**: The page uses layout N: one corner per band (blue top left, ochre bottom left, grey top right, red bottom right), each showing its frequency as a large thin numeral drawn from lines, with a coloured type label and a small grey unit (HZ or KHZ)
 - [ ] **PAGE-02**: OP-1 line-art style: a black screen, thin outlines and the band colours #7AA4CC, #C9A271, #B9BCAF and #FF5B3B as accents only
 - [ ] **PAGE-03**: The numerals show the heard value, so an LFO that moves a frequency moves its number
 - [ ] **PAGE-04**: Gain (signed dB), Q and type appear while they are being changed and dim afterwards. Gain is greyed out on cuts, notch and band-pass, and Q shows n/a on 6 dB/oct cuts

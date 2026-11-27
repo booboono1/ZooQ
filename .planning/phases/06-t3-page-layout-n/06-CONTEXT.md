@@ -22,10 +22,10 @@ Requirements: PAGE-01 to PAGE-06.
 - **D-01:** Numerals, type labels and units are all drawn by our own code: no `op1f_paint_text` (5×7 font) on the
   page. The labels and units use a small set of capital letters in the same style as the numerals, and only the
   letters the page needs.
-- **D-02:** Hairline stroke, 1 px.
+- **D-02:** Hairline stroke, 1 px. Revised 2026-11-27: the numerals' strokes thinner than the first prototype; the weight is tuned on the preview.
 - **D-03:** Use board N's geometry exactly, on the 480×224 page. Left corners are left-aligned at x = 22 and right
   corners right-aligned at x = 458. The top row has its label, numeral and unit baselines at y = 34, 78 and 94; the
-  bottom row at 152, 196 and 212. Numerals are about 42 px tall, labels about 12 px and units about 10 px. Corners:
+  bottom row at 152, 196 and 212. Numerals are 30 px of ink, label capitals about 9 px and unit capitals about 7 px (revised 2026-11-27: the board's 42 was its font size, not the ink height; Jonah: "font sizes are good"). Corners:
   blue top left, grey top right, ochre bottom left, red bottom right.
 - **D-04:** Colours, from the board. Numerals at rest: #ECECE6. Units: #5A5A55. Labels: the band colours (#7AA4CC,
   #C9A271, #B9BCAF, #FF5B3B). The other three numerals dim to #8A8A84 while one corner shows a readout. The band
@@ -44,7 +44,7 @@ Requirements: PAGE-01 to PAGE-06.
   Both are in the band colour, as the board draws it. The other three numerals dim (D-04).
 - **D-10:** Q (click): the numeral becomes the Q value ("0.5", "1", "2", "4", or the shelf values 0.5, 0.7, 1, 1.4)
   with the unit Q, in the band colour. On 12/24/36 dB/oct cuts, the resonance name (FLAT, MILD, STRONG, EXTREME)
-  takes the numeral's place. On 6 dB/oct cuts it reads N/A.
+  takes the numeral's place, in a medium face (cap about 16 px, decided 2026-11-27). On 6 dB/oct cuts it reads N/A.
 - **D-11:** Type (press+turn): the corner's type label lights up, made brighter or marked, while the frequency stays
   as the numeral. The type name is the label itself.
 - **D-12:** A readout stays 1.5 s after the last change to it, then the corner returns to the frequency. The frame

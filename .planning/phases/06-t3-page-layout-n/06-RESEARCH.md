@@ -500,25 +500,23 @@ for (int x = 128; x < 352; x += 6) s.box(x, 160, 2, 1, GREY_5A);   // 38 dashes;
 | A8 | Thresholds for PAGE-06 (below) | Validation | Proposals, not requirements from Jonah |
 | A9 | Arithmetic right shift of negative ints on the Mac equals the Blackfin's in the blend | Code Examples | A one-pixel colour difference in a preview; no effect on the unit |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Numeral height: 42 or 30 px?**
-   - What we know: the board's SVG uses `font-size="42"`; measured digit ink is 30 px; baselines in D-03 fit only 30 px.
-   - What's unclear: whether "about 42 px tall" was meant literally.
-   - Recommendation: plan for 30 px; list as an item to confirm in the first preview Jonah sees.
+Answered by Jonah on 2026-11-27 unless marked otherwise.
 
-2. **The stand-in's title.**
-   - What we know: the base paints the effect's name on the blank page until `op1f_page_stand_in` is called.
-   - What's unclear: where and how big; whether it touches layout N's top corners.
-   - Recommendation: do nothing in code. In the first unit run of v8 ask Jonah whether a name shows at the top and if it touches anything. If it does, the only fix is a picture document of our own (`pictures: true` in the recipe plus an SVG): a bigger change, make it a follow-up.
-
-3. **Resonance words at numeral size.**
-   - D-10 says the word "takes the numeral's place". At 30 px cap and 23 px advance "EXTREME" is about 149 px wide; it fits a corner row. It needs 15 more big letters (about 6 to 7 KB).
-   - Recommendation: numeral size, for the look the board's own large type words have (the P board writes a type name at 30 px). If table size or look disappoints, use a medium face (cap 16).
-
-4. **Small taste items** (A5, A6): zero gain text, greyed gain colour, lit label style, "SWITCHED OFF" position, readout over an off band, shift+click clearing the readout, frequency turn ending a readout. Recommended defaults are in the text above; the planner may fix them as defaults and let Jonah judge on the preview.
-
-5. **Requirement wording.** PAGE-01 says numerals "drawn from lines". The masks are made from our own line (stroke) definitions, so the shapes are, but they are painted as cover. Say so in the plan and the verification note.
+1. **Numeral height: 42 or 30 px?** RESOLVED: the board's sizes. Numerals 30 px of ink, label capitals about 9 px,
+   unit capitals about 7 px ("font sizes are good"). D-03 is corrected to say so. Jonah also asked for **thinner lines
+   on the numerals** than the prototype drew: the numeral stroke weight is a parameter of the glyph generator, set
+   lighter than the prototype's, and judged again at the plan 04 preview.
+2. **The stand-in's title.** RESOLVED as deliberately deferred: nothing in code. It can only be seen on the unit, so
+   the v8 unit run (plan 05) asks Jonah whether a name shows at the top and whether it touches a corner. A fix, if
+   needed, is a follow-up (a picture document of our own).
+3. **Resonance words at numeral size.** RESOLVED: a medium face (cap about 16 px) on the numeral's baseline, not
+   numeral size. Fewer big letters in the pack.
+4. **Small taste items.** RESOLVED as defaults: the recommended defaults above are what the plans build; Jonah judges
+   them on the plan 04 preview and may change any of them there.
+5. **Requirement wording.** RESOLVED: the masks are made from our own stroke definitions; the plans and the
+   verification note say so.
 
 ## Environment Availability
 
