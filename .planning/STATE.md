@@ -3,17 +3,17 @@ gsd_state_version: "1.0"
 current_phase: 07
 current_phase_name: Sound-reactive animals
 status: executing
-stopped_at: Phase 7 context gathered
-last_updated: "2026-11-27T21:55:09.668Z"
+stopped_at: Completed 07-01-PLAN.md
+last_updated: "2026-11-27T22:12:09.910Z"
 last_activity: 2026-11-27
-last_activity_desc: Phase 06 complete, transitioned to Phase 7
-state_head: bfe1e10e52346714c1c72c3b552015e58e1e420a
+last_activity_desc: Phase 07 execution started
+state_head: 607010b6cf53d170dc4669cc4a345b36e5534fa8
 progress:
   total_phases: 8
   completed_phases: 6
   total_plans: 17
-  completed_plans: 10
-  percent: 59
+  completed_plans: 11
+  percent: 65
 ---
 
 # Project State
@@ -23,16 +23,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-11-27)
 
 **Core value:** The EQ sounds right and never overruns the audio thread.
-**Current focus:** Phase 7, sound-reactive animals
+**Current focus:** Phase 07 — Sound-reactive animals
 
 ## Current Position
 
-Phase: 07 (Sound-reactive animals) — READY TO EXECUTE
-Plan: Not started
+Phase: 07 (Sound-reactive animals) — EXECUTING
+Plan: 2 of 7
 Status: Ready to execute
-Last activity: 2026-11-27 — Phase 06 complete, transitioned to Phase 7
+Last activity: 2026-11-27 — Phase 07 execution started
 
-Progress: [██████░░░░] 59%
+Progress: [███████░░░] 65%
 
 ## Accumulated Context
 
@@ -45,6 +45,10 @@ Decisions are logged in the PROJECT.md Key Decisions table. The ones that affect
 - Phase 6: the page text is our own cover masks from `gen_glyphs.py` (NUMERAL_STROKE 0.7), painted with `op1f_paint_mask`; v8 on the unit averages 1.15 ms a frame call
 - Phase 6: D-13 keeps the gain on kinds without gain; readouts last 1.5 s; Jonah kept all ten page defaults as previewed
 - Phase 7 input: the board EqO ("N with sound") in the design canvas is the sound-reactive version of layout N
+- [Phase 07]: The whale's peak sinks by min(strength - 1, WHALE_LIFT) px: on the line it does not sink, so no ink reaches row 160
+- [Phase 07]: The metering lives in eq_block (every fourth frame, rotating start, 16-block window, one volatile word a band a place); the sound stays bit-identical to version 8's; eq_process LINK 408
+- [Phase 07]: Cover budget: the whale alone 4,524 bytes, projection 63,336 for 14 animals (limit 160,000), COVER_BITS stays 8; the 4-bit remedy is built and tested
+- [Phase 07]: Phase 7 commits are on the branch phase-07-sound-reactive-animals: the commit guard refuses main
 
 ### Pending Todos
 
@@ -67,6 +71,12 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-27T19:54:34.075Z
-Stopped at: Phase 7 context gathered
-Resume file: .planning/phases/07-sound-reactive-animals/07-CONTEXT.md
+Last session: 2026-11-27T22:12:09.761Z
+Stopped at: Completed 07-01-PLAN.md
+Resume file: None
+
+## Performance Metrics
+
+| Plan | Duration | Tasks | Files |
+|------|----------|-------|-------|
+| Phase 07 P01 | 8 min | 2 tasks | 7 files |

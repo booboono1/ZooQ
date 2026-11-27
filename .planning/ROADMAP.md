@@ -95,10 +95,10 @@ Plans:
   2. A boosted band's animal is visibly livelier; silent or disabled bands are still
   3. Metering adds a measured cost and the declared cycles still hold, with 0 overs in the log
   4. The frame time with the animals is measured on the unit
-**Plans**: 7 plans
+**Plans**: 1/7 plans executed
 Plans:
 **Wave 1**
-- [ ] 07-01-PLAN.md — Tracer: blue's sound moves our own whale end to end (metering in eq_block, one word a band, the reaction on now->ms, eq_animals_fill, generated masks, eq_paint_animals); the two-layer rasteriser, the whale's spray, the cover projection and its 4-bit remedy
+- [x] 07-01-PLAN.md — Tracer: blue's sound moves our own whale end to end (metering in eq_block, one word a band, the reaction on now->ms, eq_animals_fill, generated masks, eq_paint_animals); the two-layer rasteriser, the whale's spray, the cover projection and its 4-bit remedy
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 07-02-PLAN.md — Metering tests N. to R. against the reference, bit-identical sound, the metering's cost line; version 9, the card, how the version moves, the new files and commands written down
@@ -146,5 +146,5 @@ Phases execute in numeric order: 6 → 7 → 8. Phase 8 could be pulled ahead, b
 | 4. Four bands | — | Complete | 2026-11-26 |
 | 5. Gestures | — | Complete | 2026-11-26 |
 | 6. T3 page (layout N) | 5/5 | Complete    | 2026-11-27 |
-| 7. Sound-reactive animals | 0/7 | Planned | - |
+| 7. Sound-reactive animals | 1/7 | In Progress | - |
 | 8. fx train hosting | 0/TBD | Not started | - |
