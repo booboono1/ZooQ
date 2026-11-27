@@ -42,7 +42,7 @@ Filled in by the planner from the plans. The requirement-to-test map is in `06-R
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
-| 06-01-01 | 01 | 1 | PAGE-01, PAGE-03 | — | N/A | tracer slice (type auto): Mac test + pack build | `python3.12 -I gen_glyphs.py && clang++ ... tests_page.cpp && /tmp/eq_page_tests`; `build3`; objdump UND (only `op1f_*`, `op1f_paint_mask` in, `op1f_paint_text` out); `--preview "$SCRATCH/p6-preview"`; `NUMERAL_STROKE` below 1.0 | ❌ W0 (this task creates `gen_glyphs.py`, `eq_glyphs.h`, `eq_page.h`, `tests_page.cpp`) | ⬜ pending |
+| 06-01-01 | 01 | 1 | PAGE-01, PAGE-03 | — | N/A | tracer slice (type auto): Mac test + pack build | `python3.12 -I gen_glyphs.py && clang++ ... tests_page.cpp && /tmp/eq_page_tests`; `build3`; objdump UND (only `op1f_*`, `op1f_paint_mask` in, `op1f_paint_text` out); `--preview "$SCRATCH/p6-preview"` (SCRATCH from the environment, else `${TMPDIR:-/tmp}/open-field-eq-scratch`, outside any repository); `NUMERAL_STROKE` below 1.0 | ❌ W0 (this task creates `gen_glyphs.py`, `eq_glyphs.h`, `eq_page.h`, `tests_page.cpp`) | ⬜ pending |
 | 06-01-02 | 01 | 1 | PAGE-01, PAGE-03 | — | N/A | unit (text for every step, placement, glyph shape at `EQ_BIG_PEAK`) | `/tmp/eq_page_tests` ("T.", "L.", "G."); `clang++ -std=c++11 -Wall -Werror -fsyntax-only tests_page.cpp`; generator run twice + `cmp` | ✅ after 06-01-01 | ⬜ pending |
 | 06-01-03 | 01 | 1 | PAGE-01 | — | N/A | config + card + pack build | card remade, `grep -q '0x44524143, 64, 10, 8'`; `build3` + UND; greps on recipe.json (version 8, "30 to 494 Hz"), CLAUDE.md, TESTING.md | ✅ | ⬜ pending |
 | 06-02-01 | 02 | 2 | PAGE-01, PAGE-02 | — | N/A | unit (corners at rest, palette, adjacency, coverage) | gen + `/tmp/eq_page_tests` ("C.", "P.", "A.", "G."); c++11 guard | ✅ | ⬜ pending |
@@ -53,7 +53,7 @@ Filled in by the planner from the plans. The requirement-to-test map is in `06-R
 | 06-04-02 | 04 | 4 | PAGE-01 | — | N/A | checkpoint:decision (Jonah: the numerals' stroke weight first, then the defaults; sizes settled) | — (manual, previews in the scratchpad) | — | ⬜ pending |
 | 06-04-03 | 04 | 4 | PAGE-01 | — | N/A | unit + build | `/tmp/eq_page_tests` + `grep -c 'Page look (step 6' CONTEXT.md`; pack, card v8, `publish_check` | ✅ | ⬜ pending |
 | 06-05-01 | 05 | 5 | PAGE-06 | — | N/A | checkpoint:human-action (Jonah runs v8 on the unit) | — (manual, unit) | — | ⬜ pending |
-| 06-05-02 | 05 | 5 | PAGE-06, PAGE-03, PAGE-04, PAGE-05 | — | N/A | record + guards + human-check | row-form `grep -c -E` on the CONTEXT.md v8 row (avg, sum, lines, least, most, share at 1 interval, refusals, cycles); `$SCRATCH/v8-log` outside any repository; `git status --porcelain` guard | ✅ | ⬜ pending |
+| 06-05-02 | 05 | 5 | PAGE-06, PAGE-03, PAGE-04, PAGE-05 | — | N/A | record + guards + human-check | row-form `grep -c -E` on the CONTEXT.md v8 row (avg, sum, lines, least, most, share at 1 interval, refusals, cycles with a single average or a range "A1 to A2" or en-dash; tested on all three forms); `$SCRATCH/v8-log` (same SCRATCH default) outside any repository; `git status --porcelain` guard | ✅ | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
