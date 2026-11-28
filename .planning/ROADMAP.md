@@ -119,7 +119,7 @@ Plans:
 - [x] 07-07-PLAN.md — The v9 unit run by Jonah: the metering's cost, 0 overs, frame time, levels, what he saw, recorded (checkpoint)
 
 **Wave 8** *(gap G-07-10; blocked on Wave 7 completion)*
-- [ ] 07-08-PLAN.md — Tracer: a fade start trades the band's two filters instead of working both out again (bit-identical to version 9); the old kind's filter held through its fade; version 10
+- [ ] 07-08-PLAN.md — Tracer: a fade start trades the band's two filters instead of working both out again (bit-identical to version 9); version 10; Jonah decides whether the old kind's filter is held through its fade, then that is built (checkpoint)
 
 **Wave 9** *(blocked on Wave 8 completion)*
 - [ ] 07-09-PLAN.md — Tracer: the eq's own most call by section count on log line id 9, a fade's last block counted right, the worst window always logged; the metering written out straight with the same levels; version 10 recorded
