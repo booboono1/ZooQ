@@ -13,7 +13,8 @@ Phases 1–5 were done before GSD, as the handoff's steps 1–5. Each was built,
 - [x] **Phase 5: Gestures** - Press+turn, hold on/off, shift+click reset (v7 on the unit)
 - [x] **Phase 6: T3 page (layout N)** - Corners, numerals drawn from lines, live values, transient gain/Q/type (completed 2026-11-27)
 - [x] **Phase 7: Sound-reactive animals** - Per-band metering and four animated line-art animals (completed 2026-11-28)
-- [ ] **Phase 8: fx train hosting** - Editing on a wagon, per-place settings when hosted, budget
+- [ ] **Phase 8: fx train hosting** - The EQ as a good guest of `fx train`: always listed, within budget, causes recorded
+- [ ] **Phase 9: fx train editing** - Editing a hosted EQ and per-wagon band settings, once `fx train` settles
 
 ## Phase Details
 
@@ -136,19 +137,28 @@ Plans:
 **UI hint**: yes
 
 ### Phase 8: fx train hosting
-**Goal**: The EQ is usable as a hosted effect in `fx train`
+**Goal**: The EQ is a good guest of `fx train` as it stands today: it shows in the wagons' list at every start, runs there within the train's budget, and whatever stays wrong is recorded with its cause (the EQ's side fixed, `fx train`'s or the base's side written down)
 **Depends on**: Phase 5 (it can run alongside Phases 6–7)
-**Requirements**: HOST-01, HOST-02, HOST-03
+**Requirements**: HOST-01, HOST-04
 **Success Criteria** (what must be TRUE):
-  1. The EQ runs on a wagon with 0 overs, and its declared cost fits the train's budget
-  2. Either the owner can open and edit a hosted EQ, or the limit is shown to be in `fx train` or the base, with its cause written down
-  3. Hosted places keep their own band settings, or the reason they can't is recorded
+  1. The cause of the EQ sometimes missing from the train's list is found from a unit log; if it is on the EQ's side it is fixed and the EQ shows at every start tried, else the cause is recorded with `fx train`'s version
+  2. As many EQ wagons as fit the train's budget run with 0 overs, and the EQ's declared cost against that budget is recorded
+  3. Editing a hosted EQ and per-wagon settings are left to Phase 9; hosted places keep the first settings meanwhile
+**Plans**: TBD
+
+### Phase 9: fx train editing
+**Goal**: The owner can edit a hosted EQ, and hosted places keep their own band settings, once `fx train` has settled upstream
+**Depends on**: Phase 8, and a settled `fx train`
+**Requirements**: HOST-02, HOST-03
+**Success Criteria** (what must be TRUE):
+  1. Either the owner can open and edit a hosted EQ, or the limit is shown to be in `fx train` or the base, with its cause written down
+  2. Hosted places keep their own band settings, or the reason they can't is recorded
 **Plans**: TBD
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 6 → 7 → 8. Phase 8 could be pulled ahead, because it does not depend on the page.
+Phases execute in numeric order: 6 → 7 → 8 → 9. Phase 9 waits for `fx train` to settle upstream.
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -160,3 +170,4 @@ Phases execute in numeric order: 6 → 7 → 8. Phase 8 could be pulled ahead, b
 | 6. T3 page (layout N) | 5/5 | Complete    | 2026-11-27 |
 | 7. Sound-reactive animals | 11/11 | Complete    | 2026-11-28 |
 | 8. fx train hosting | 0/TBD | Not started | - |
+| 9. fx train editing | 0/TBD | Not started | - |

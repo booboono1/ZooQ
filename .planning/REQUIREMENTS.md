@@ -45,6 +45,7 @@
 - [ ] **HOST-01**: The EQ runs on an `fx train` wagon without overruns within the train's budget
 - [ ] **HOST-02**: The owner has a way to see and edit a hosted EQ's bands, or the limit is documented with its cause
 - [ ] **HOST-03**: Hosted places (32+) keep their own type, gain and Q instead of the first settings, or the reason they can't is documented
+- [ ] **HOST-04**: The EQ shows in `fx train`'s wagon list at every start, or the cause of it missing is documented with `fx train`'s version
 
 ## v2 Requirements
 
@@ -86,12 +87,13 @@
 | ANIM-04 | Phase 7 | Complete |
 | ANIM-05 | Phase 7 | Complete |
 | HOST-01 | Phase 8 | Pending |
-| HOST-02 | Phase 8 | Pending |
-| HOST-03 | Phase 8 | Pending |
+| HOST-02 | Phase 9 | Pending |
+| HOST-03 | Phase 9 | Pending |
+| HOST-04 | Phase 8 | Pending |
 
 **Coverage:**
-- v1 requirements: 23 total
-- Mapped to phases: 23
+- v1 requirements: 24 total
+- Mapped to phases: 24
 - Unmapped: 0 ✓
 
 ---

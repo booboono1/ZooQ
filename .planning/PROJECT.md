@@ -23,7 +23,7 @@ The EQ sounds right and never overruns the audio thread. Every band is clean, st
 ### Active
 
 - [ ] Sound-reactive animals: whale, tiger, rabbit and bird, each driven by its own band's level (Phase 7)
-- [ ] `fx train` hosting: page and settings reachable from a wagon, and hosted places keep their own settings (Phase 8)
+- [ ] `fx train` hosting: always listed and within budget (Phase 8); page and settings reachable from a wagon, and hosted places keep their own settings (Phase 9)
 - [ ] Finer frequency turns with acceleration: small turns step finely and fast turns sweep faster, for every band and type (Jonah's request after the v8 run, 2026-11-27; not yet in a phase)
 
 ### Out of Scope
@@ -66,7 +66,7 @@ The EQ sounds right and never overruns the audio thread. Every band is clean, st
 | One band fades at a time on type change (16 blocks) | Caps the worst case at about 10 sections | ✓ Good |
 | Idle 0 dB bells and shelves are skipped; coefficients cached | Cost per section fell from ~14k to ~7k | ✓ Good |
 | Declare 80,000 cycles | About 77k extrapolated for the worst case | — Pending (fx train budget) |
-| Hosted places (32+) use the first settings | Simplest until fx train hosting is understood | ⚠️ Revisit in Phase 8 |
+| Hosted places (32+) use the first settings | Simplest until fx train hosting is understood | ⚠️ Revisit in Phase 9 (fx train editing) |
 | Pack lives outside the open-field repo | That repo keeps no packs; the listing points at a file | ✓ Good |
 | Page text as our own cover masks (gen_glyphs.py), not the base's font or line helper | Thin numerals at board N's sizes (30/9/7 px), within the frame budget | ✓ Good (v8: 1.15 ms avg) |
 | Numeral stroke weight NUMERAL_STROKE 0.7, labels 1.0 | Jonah asked for thinner number lines; approved on the previews | ✓ Good |
