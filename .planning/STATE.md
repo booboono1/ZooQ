@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 07
 current_phase_name: Sound-reactive animals
 status: executing
-stopped_at: Completed 07-05-PLAN.md
-last_updated: "2026-11-28T02:25:01.111Z"
+stopped_at: Completed 07-06-PLAN.md
+last_updated: "2026-11-28T03:24:26.927Z"
 last_activity: 2026-11-27
 last_activity_desc: Phase 07 execution started
-state_head: e7755f180e004c7eb6e1e0b7c160adb332cf599d
+state_head: 2fd0d4bdb6a073044249641112f0d5f06335b273
 progress:
   total_phases: 8
   completed_phases: 6
   total_plans: 17
-  completed_plans: 15
+  completed_plans: 16
   percent: 75
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-11-27)
 ## Current Position
 
 Phase: 07 (Sound-reactive animals) — EXECUTING
-Plan: 6 of 7
+Plan: 7 of 7
 Status: Ready to execute
 Last activity: 2026-11-27 — Phase 07 execution started
 
@@ -60,6 +60,7 @@ Decisions are logged in the PROJECT.md Key Decisions table. The ones that affect
 - [Phase 07]: 07-05: all 14 animals drawn; COVER_BITS stays 4 with 130,354 cover bytes for the roster (limit 160,000, not raised); the pack is 178,208 bytes
 - [Phase 07]: 07-05: the squirrel's BIG pose sits 3 px left (BIG_DX) and the bat is scale 0.76 so grey's animals stay clear of red's fliers and within 1.5 times the bird's width
 - [Phase 07]: 07-05: the generator refuses a roster with any animal or pose undrawn (REST, nine loop poses, two pops, BIG exactly for the six with gain)
+- [Phase 07]: Plan 07-06: Jonah answered as-previewed on the animals; all 12 settings stay, nothing redrawn; whale/lion touch known and accepted, not fixed; version 9 is the pack to copy (178,208 bytes, SHA-256 b4232047...)
 
 ### Pending Todos
 
@@ -82,8 +83,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-28T02:25:00.975Z
-Stopped at: Completed 07-05-PLAN.md
+Last session: 2026-11-28T03:24:26.756Z
+Stopped at: Completed 07-06-PLAN.md
 Resume file: None
 
 ## Performance Metrics
@@ -95,3 +96,4 @@ Resume file: None
 | Phase 07 P03 | 35 min | 3 tasks | 5 files |
 | Phase 07 P04 | about 1.5 hours | 3 tasks | 5 files |
 | Phase 07 P05 | 25 min | 3 tasks | 3 files |
+| Phase 07 P06 | two sessions | 3 tasks | 3 files |
