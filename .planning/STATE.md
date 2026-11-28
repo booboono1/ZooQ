@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 07
 current_phase_name: Sound-reactive animals
 status: executing
-stopped_at: Completed 07-03-PLAN.md
-last_updated: "2026-11-28T01:54:55.149Z"
+stopped_at: Completed 07-04-PLAN.md
+last_updated: "2026-11-28T02:10:38.679Z"
 last_activity: 2026-11-27
 last_activity_desc: Phase 07 execution started
-state_head: 07ab632f8f166f60d1d9c1bf038753b0a49b3356
+state_head: 8fc076224c41fdb85eb4501c4d458b6841c7fe04
 progress:
   total_phases: 8
   completed_phases: 6
   total_plans: 17
-  completed_plans: 13
+  completed_plans: 14
   percent: 75
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-11-27)
 ## Current Position
 
 Phase: 07 (Sound-reactive animals) — EXECUTING
-Plan: 4 of 7
+Plan: 5 of 7
 Status: Ready to execute
 Last activity: 2026-11-27 — Phase 07 execution started
 
@@ -54,6 +54,9 @@ Decisions are logged in the PROJECT.md Key Decisions table. The ones that affect
 - [Phase 07]: 07-03: COVER_BITS 4 (the four animals and their BIG poses projected 180,863 for 14 at 8 bits, limit 160,000; 90,454 at 4 bits)
 - [Phase 07]: 07-03: the bigger whale and the bigger tiger are moved 2 px apart (BIG_DX) so two bigger animals never touch; the rabbit's shadow is ry 1 on rows 158 to 161
 - [Phase 07]: 07-03: ANIM-02 stays open until plans 04 and 05 draw the ten other animals and the pop
+- [Phase 07]: 07-04: the pop (EQ_POP_MS 70) is set by one eq_react_turn call in take_gestures; a popping band holds its loop phase at rest so the loop begins again from rest after 210 ms; HP 6 to HP 12 pops (RESEARCH OQ5, Jonah confirms at plan 06)
+- [Phase 07]: 07-04: the rhino's body drop (1, 1, 2 px) is made in the drawing with the feet fixed, not by pose dy; the bear is turned about its hips with the hind legs planted
+- [Phase 07]: 07-04: COVER_BITS stays 4: nine animals 78,515 cover bytes, projected 122,135 for 14 (limit 160,000); the pack is 125,456 bytes
 
 ### Pending Todos
 
@@ -76,8 +79,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-28T01:54:55.024Z
-Stopped at: Completed 07-03-PLAN.md
+Last session: 2026-11-28T02:10:38.541Z
+Stopped at: Completed 07-04-PLAN.md
 Resume file: None
 
 ## Performance Metrics
@@ -87,3 +90,4 @@ Resume file: None
 | Phase 07 P01 | 8 min | 2 tasks | 7 files |
 | Phase 07 P02 | 7 min | 2 tasks | 7 files |
 | Phase 07 P03 | 35 min | 3 tasks | 5 files |
+| Phase 07 P04 | about 1.5 hours | 3 tasks | 5 files |
