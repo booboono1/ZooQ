@@ -12,7 +12,7 @@ Phases 1–5 were done before GSD, as the handoff's steps 1–5. Each was built,
 - [x] **Phase 4: Four bands** - Types, gain, Q presets, cost work, kept settings (`eq_bands`)
 - [x] **Phase 5: Gestures** - Press+turn, hold on/off, shift+click reset (v7 on the unit)
 - [x] **Phase 6: T3 page (layout N)** - Corners, numerals drawn from lines, live values, transient gain/Q/type (completed 2026-11-27)
-- [ ] **Phase 7: Sound-reactive animals** - Per-band metering and four animated line-art animals
+- [x] **Phase 7: Sound-reactive animals** - Per-band metering and four animated line-art animals (completed 2026-11-28)
 - [ ] **Phase 8: fx train hosting** - Editing on a wagon, per-place settings when hosted, budget
 
 ## Phase Details
@@ -95,7 +95,7 @@ Plans:
   2. A boosted band's animal is visibly livelier; silent or disabled bands are still
   3. Metering adds a measured cost and the declared cycles still hold: under the worst case the eq's own most call plus the quiet residual stays within the declared 80,000, and overs in the base's lines are recorded with whether the eq's figures account for them (as revised 2026-11-28, Jonah)
   4. The frame time with the animals is measured on the unit
-**Plans**: 11/11 plans executed (7 executed; 07-08 to 07-11 address UAT gap G-07-10)
+**Plans**: 11/11 plans complete (7 executed; 07-08 to 07-11 address UAT gap G-07-10)
 Plans:
 **Wave 1**
 - [x] 07-01-PLAN.md — Tracer: blue's sound moves our own whale end to end (metering in eq_block, one word a band, the reaction on now->ms, eq_animals_fill, generated masks, eq_paint_animals); the two-layer rasteriser, the whale's spray, the cover projection and its 4-bit remedy
@@ -158,5 +158,5 @@ Phases execute in numeric order: 6 → 7 → 8. Phase 8 could be pulled ahead, b
 | 4. Four bands | — | Complete | 2026-11-26 |
 | 5. Gestures | — | Complete | 2026-11-26 |
 | 6. T3 page (layout N) | 5/5 | Complete    | 2026-11-27 |
-| 7. Sound-reactive animals | 11/11 | In Progress | - |
+| 7. Sound-reactive animals | 11/11 | Complete    | 2026-11-28 |
 | 8. fx train hosting | 0/TBD | Not started | - |
