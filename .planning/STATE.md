@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 07
 current_phase_name: Sound-reactive animals
 status: executing
-stopped_at: Completed 07-08-PLAN.md
-last_updated: "2026-11-28T11:30:02.373Z"
+stopped_at: Completed 07-09-PLAN.md
+last_updated: "2026-11-28T11:37:43.827Z"
 last_activity: 2026-11-28
 last_activity_desc: Phase 07 execution started
-state_head: 9131c94fdb2ce4b8c7903b66d0edd14ebf6332cb
+state_head: b108b361997395159c78cad2f5ab6d56f7162815
 progress:
   total_phases: 8
   completed_phases: 6
   total_plans: 21
-  completed_plans: 18
+  completed_plans: 19
   percent: 75
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-11-27)
 ## Current Position
 
 Phase: 07 (Sound-reactive animals) — EXECUTING
-Plan: 9 of 11
+Plan: 10 of 11
 Status: Ready to execute
 Last activity: 2026-11-28 — Phase 07 execution started
 
@@ -64,6 +64,8 @@ Decisions are logged in the PROJECT.md Key Decisions table. The ones that affect
 - [Phase 07]: 07-07: frame-call windows count as page-up only when wholly inside a page-up stretch; no threshold change asked for after the v9 run (EQ_T3 question offered to Jonah as a possible version 10)
 - [Phase 07]: 07-08: trade only. Jonah approved the hold, T. smooth failed on the Mac (0.0701 vs 0.0413, 1.70x against 1.1x), and he chose trade-only (2026-11-28); version 10's sound is version 9's bit for bit
 - [Phase 07]: 07-08: the Smoothing row is back to version 9's wording; the hold row in CONTEXT.md is marked withdrawn
+- [Phase 07]: 07-09: Eq.ran counts the sections a block filtered before a fade's count moves on, so a fade's last block reads 10 where version 9's count read 8; eq_process times its whole call and the log gets an id 9 line (the most call at each section count 0 to 10), 256 at most
+- [Phase 07]: 07-09: the metering is written out straight (2 and 6 instructions a frame metered against version 9's 6 and 10 by 07-02's count); the levels stay bit-identical; eq_process LINK 408, sizeof(Eq) 2,596, the pack 179,108 bytes (bf9d0af7), not tried on the unit
 
 ### Pending Todos
 
@@ -86,8 +88,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-28T11:30:02.177Z
-Stopped at: Completed 07-08-PLAN.md
+Last session: 2026-11-28T11:37:43.570Z
+Stopped at: Completed 07-09-PLAN.md
 Resume file: None
 
 ## Performance Metrics
@@ -102,3 +104,4 @@ Resume file: None
 | Phase 07 P06 | two sessions | 3 tasks | 3 files |
 | Phase 07 P07 | not timed | 2 tasks | 1 files |
 | Phase 07 P08 | three sessions, 06:10 to 06:29 on the last | 3 tasks | 5 files |
+| Phase 07 P09 | one session, not timed as a run | 3 tasks | 5 files |
