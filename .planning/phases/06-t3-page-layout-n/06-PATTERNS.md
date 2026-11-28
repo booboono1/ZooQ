@@ -10,10 +10,10 @@ All analog paths are git-tracked (checked with `git ls-files` in both repositori
 
 | New/Modified File | Role | Data Flow | Closest Analog | Match Quality |
 |-------------------|------|-----------|----------------|---------------|
-| `gen_glyphs.py` (new) | build-time generator | transform (strokes to cover bytes) | `/Users/jonah/open-field-eq/gen_tables.py` | exact (role) |
-| `eq_glyphs.h` (new, generated) | config/constant table | batch (generated) | `/Users/jonah/open-field-eq/eq_tables.h` | exact |
-| `eq_page.h` (new) | shared pure code (text, model, layout, Sink template) | transform + request-response (paint calls) | `/Users/jonah/open-field-eq/eq_filter.h` (shared header pattern); text code from `eq.cpp:322-341, 492-529` | role-match |
-| `tests_page.cpp` (new) | test + preview | batch | `/Users/jonah/open-field-eq/tests.cpp` | role-match |
+| `gen_glyphs.py` (new) | build-time generator | transform (strokes to cover bytes) | `/Users/jonah/open-field-projects/zooq/gen_tables.py` | exact (role) |
+| `eq_glyphs.h` (new, generated) | config/constant table | batch (generated) | `/Users/jonah/open-field-projects/zooq/eq_tables.h` | exact |
+| `eq_page.h` (new) | shared pure code (text, model, layout, Sink template) | transform + request-response (paint calls) | `/Users/jonah/open-field-projects/zooq/eq_filter.h` (shared header pattern); text code from `eq.cpp:322-341, 492-529` | role-match |
+| `tests_page.cpp` (new) | test + preview | batch | `/Users/jonah/open-field-projects/zooq/tests.cpp` | role-match |
 | `eq.cpp` (changed: `paint`, `take_gestures`, `eq_frame`, keeps) | display-thread frame code | event-driven (gestures) + paint | itself, lines 392-620; mask painting from `/Users/jonah/open-field/examples/echo/echo.cpp` | exact |
 | `recipe.json` (changed) | config | n/a | itself (`version` 7, `about`) | exact |
 | `CLAUDE.md` (changed) | docs | n/a | its own command block, lines 21-33 | exact |
@@ -22,7 +22,7 @@ All analog paths are git-tracked (checked with `git ls-files` in both repositori
 
 ### `gen_glyphs.py` (generator, transform)
 
-**Analog:** `/Users/jonah/open-field-eq/gen_tables.py`
+**Analog:** `/Users/jonah/open-field-projects/zooq/gen_tables.py`
 
 **Header and docstring pattern** (lines 1-16): shebang, a docstring that says how to run it
 (`python3.12 -I gen_tables.py`) and what each table means, then plain `import math`, `import os`, module constants in capitals
@@ -57,7 +57,7 @@ Differences to apply: the generator needs a pure-Python rasteriser (distance to 
 
 ### `eq_glyphs.h` (generated table)
 
-**Analog:** `/Users/jonah/open-field-eq/eq_tables.h` (first lines)
+**Analog:** `/Users/jonah/open-field-projects/zooq/eq_tables.h` (first lines)
 ```cpp
 // Made by gen_tables.py: do not edit by hand.
 #pragma once
@@ -71,7 +71,7 @@ First line must read `// Made by gen_glyphs.py: do not edit by hand.` then `#pra
 
 ### `eq_page.h` (shared pure header)
 
-**Analog (shared-header pattern):** `/Users/jonah/open-field-eq/eq_filter.h` lines 1-2 and `tests.cpp` lines 6-12: one source compiled for the unit and, by the tests, on the Mac ("The same source is compiled for the unit and, by tests.cpp, on a computer"). Whole-number code only, no division.
+**Analog (shared-header pattern):** `/Users/jonah/open-field-projects/zooq/eq_filter.h` lines 1-2 and `tests.cpp` lines 6-12: one source compiled for the unit and, by the tests, on the Mac ("The same source is compiled for the unit and, by tests.cpp, on a computer"). Whole-number code only, no division.
 
 **Text helpers to move/extend** (`eq.cpp:322-341`, no division):
 ```cpp
@@ -154,7 +154,7 @@ Example of use (`/Users/jonah/open-field/examples/echo/echo.cpp:85-95, 461-466`)
 
 ### `tests_page.cpp` (Mac tests and preview)
 
-**Analog:** `/Users/jonah/open-field-eq/tests.cpp`
+**Analog:** `/Users/jonah/open-field-projects/zooq/tests.cpp`
 
 **Header and includes** (lines 1-12):
 ```cpp
@@ -234,7 +234,7 @@ Set `keeps.to_write` only when the new word differs. Readout state goes beside t
 
 **Analog:** its own command block (lines 21-33). Add the page-test line after line 29:
 ```bash
-clang++ -std=c++14 -O2 -Wall -o /tmp/eq_page_tests /Users/jonah/open-field-eq/tests_page.cpp && /tmp/eq_page_tests
+clang++ -std=c++14 -O2 -Wall -o /tmp/eq_page_tests /Users/jonah/open-field-projects/zooq/tests_page.cpp && /tmp/eq_page_tests
 ```
 and mention `python3.12 -I gen_glyphs.py` where `gen_tables.py` is described. Keep `publish_check --forms-only` unchanged (must pass on the new files).
 
@@ -270,6 +270,6 @@ and mention `python3.12 -I gen_glyphs.py` where `gen_tables.py` is described. Ke
 
 ## Metadata
 
-**Analog search scope:** `/Users/jonah/open-field-eq` (all tracked sources), `/Users/jonah/open-field/examples/echo`, `module/build_r6e_card.h`
+**Analog search scope:** `/Users/jonah/open-field-projects/zooq` (all tracked sources), `/Users/jonah/open-field/examples/echo`, `module/build_r6e_card.h`
 **Files read:** `gen_tables.py`, `eq.cpp` (1-40, 300-620), `tests.cpp` (1-70, tail), `eq_tables.h` (head), `recipe.json`, `echo.cpp` excerpts
 **Pattern extraction date:** 2026-11-26

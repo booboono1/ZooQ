@@ -93,7 +93,7 @@
 
 ## Project Constraints (from CLAUDE.md)
 
-Treated with the authority of locked decisions. Source: `/Users/jonah/open-field-eq/CLAUDE.md` [VERIFIED: read this session, via the task's system reminder and the file path in the brief].
+Treated with the authority of locked decisions. Source: `/Users/jonah/open-field-projects/zooq/CLAUDE.md` [VERIFIED: read this session, via the task's system reminder and the file path in the brief].
 
 - Never put anything of the firmware into this repository: no firmware bytes, listings, unit logs or device pictures. Compiled listings and unzipped logs go in the session scratchpad only. (The three design boards are Jonah's own design files, not device pictures, but they are still kept in the scratchpad only.)
 - Everything is for OS 1.7.3 (`1.7.3+0`).
@@ -263,7 +263,7 @@ Red animals are flyers: the page puts them at the bird's height (anchor y 108). 
 
 ### Recommended Project Structure
 ```
-/Users/jonah/open-field-eq/
+/Users/jonah/open-field-projects/zooq/
 ├── eq_filter.h        # + Eq.peak[], Eq.ref[], Eq.meter_at, eq_meter_take/peak, calls in eq_block
 ├── eq.cpp             # + levels[][], window, frame-side EqReact[4], paint call, new log lines
 ├── eq_page.h          # + eq_paint_animals (eq_paint_page unchanged)
@@ -630,8 +630,8 @@ in plan 07-06 task 3, its check following the new rule.
 |----------|-------|
 | Framework | Plain C++ programs with `check()`/`verdict()` lines ending PASS or FAIL, as `tests.cpp` and `tests_page.cpp`; no external framework |
 | Config file | none |
-| Quick run command | `clang++ -std=c++14 -O2 -Wall -o /tmp/eq_page_tests /Users/jonah/open-field-eq/tests_page.cpp && /tmp/eq_page_tests` |
-| Full suite command | the CLAUDE.md commands (card, `build3`, `tests.cpp`, `tests_page.cpp`, `publish_check --forms-only`) plus `python3.12 -I /Users/jonah/open-field-eq/gen_animals.py` twice with `cmp`, `clang++ -std=c++11 -Wall -Werror -fsyntax-only tests_page.cpp`, and the Blackfin compile/UND/stack checks |
+| Quick run command | `clang++ -std=c++14 -O2 -Wall -o /tmp/eq_page_tests /Users/jonah/open-field-projects/zooq/tests_page.cpp && /tmp/eq_page_tests` |
+| Full suite command | the CLAUDE.md commands (card, `build3`, `tests.cpp`, `tests_page.cpp`, `publish_check --forms-only`) plus `python3.12 -I /Users/jonah/open-field-projects/zooq/gen_animals.py` twice with `cmp`, `clang++ -std=c++11 -Wall -Werror -fsyntax-only tests_page.cpp`, and the Blackfin compile/UND/stack checks |
 
 ### Phase Requirements → Test Map
 | Req ID | Behavior | Test Type | Automated Command | File Exists? |
@@ -672,8 +672,8 @@ The metering's real cost in cycles and that the effect stays at 0 overs (A1); th
 ## Sources
 
 ### Primary (HIGH confidence)
-- `/Users/jonah/open-field-eq/eq_filter.h`, `eq.cpp`, `eq_page.h`, `gen_glyphs.py`, `recipe.json`, `CONTEXT.md`, `CLAUDE.md`, `tests_page.cpp` (head, preview, sink) and `tests.cpp` (head): read this session
-- `/Users/jonah/open-field-eq/.planning/phases/07-sound-reactive-animals/07-CONTEXT.md`, `07-DISCUSSION-LOG.md`, `.planning/REQUIREMENTS.md`, `STATE.md`, `06-RESEARCH.md` (paint model), `06-VALIDATION.md`: read this session
+- `/Users/jonah/open-field-projects/zooq/eq_filter.h`, `eq.cpp`, `eq_page.h`, `gen_glyphs.py`, `recipe.json`, `CONTEXT.md`, `CLAUDE.md`, `tests_page.cpp` (head, preview, sink) and `tests.cpp` (head): read this session
+- `/Users/jonah/open-field-projects/zooq/.planning/phases/07-sound-reactive-animals/07-CONTEXT.md`, `07-DISCUSSION-LOG.md`, `.planning/REQUIREMENTS.md`, `STATE.md`, `06-RESEARCH.md` (paint model), `06-VALIDATION.md`: read this session
 - `/Users/jonah/open-field/module/build_r6e_card.h` lines 434, 728 to 732, 912 to 916, 925 to 944, 565 to 585, 1370 to 1396 (paint helpers and signatures): read this session
 - `/Users/jonah/open-field/docs/level-4.md`, `level-6.md` (audio rules, the cost declaration), `level-8.md` (cost declaration), `packs.md` "Limits", `held-page.md`, `AGENTS.md`: read this session
 - `/Users/jonah/open-field/tools/module_build.py` (compile flags), `tools/publish_check.py` (forms rules): read this session

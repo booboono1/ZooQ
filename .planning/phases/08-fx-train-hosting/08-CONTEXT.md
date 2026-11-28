@@ -57,9 +57,9 @@ Not in this phase: editing a hosted EQ (HOST-02) and per-wagon band settings (HO
 - `https://github.com/LaP0573/open-field-packs` holds `fx train`'s source and its `profile.json`: its budget, how it builds its list, how it hands values (`OP1F_RACK_VALUES` or `OP1F_RACK_WORDS`) and `fresh`.
 
 ### This project
-- `/Users/jonah/open-field-eq/CONTEXT.md` is the engineering log: unit runs, the 80,000 decision (plan 07-11), and the earlier note that the EQ runs in fx train but its page can't be opened.
-- `/Users/jonah/open-field-eq/.planning/REQUIREMENTS.md` has HOST-01 and HOST-04 for this phase and HOST-02 and HOST-03 for Phase 9.
-- `/Users/jonah/open-field-eq/.planning/ROADMAP.md` has the Phase 8 and Phase 9 entries as changed at this discussion.
+- `/Users/jonah/open-field-projects/zooq/CONTEXT.md` is the engineering log: unit runs, the 80,000 decision (plan 07-11), and the earlier note that the EQ runs in fx train but its page can't be opened.
+- `/Users/jonah/open-field-projects/zooq/.planning/REQUIREMENTS.md` has HOST-01 and HOST-04 for this phase and HOST-02 and HOST-03 for Phase 9.
+- `/Users/jonah/open-field-projects/zooq/.planning/ROADMAP.md` has the Phase 8 and Phase 9 entries as changed at this discussion.
 
 </canonical_refs>
 

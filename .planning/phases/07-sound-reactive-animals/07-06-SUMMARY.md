@@ -85,7 +85,7 @@ status: complete
 
 ## What ran on the Mac, and what did not
 
-Ran after Jonah's answer, from `/Users/jonah/open-field-eq` and `/Users/jonah/open-field`, all with the results shown:
+Ran after Jonah's answer, from `/Users/jonah/open-field-projects/zooq` and `/Users/jonah/open-field`, all with the results shown:
 
 | Command | Result |
 | --- | --- |
@@ -97,10 +97,10 @@ Ran after Jonah's answer, from `/Users/jonah/open-field-eq` and `/Users/jonah/op
 | `pack_build.py card`, `grep '0x44524143, 64, 10, 9' eq_card.s` | version 9, 1 match |
 | `pack_build.py build3` | `out/eq.pack` 178,208 bytes, `'eq' version 9`, 0 stock changes |
 | `bfin-elf-objdump -t build/eq.cpp.o`, undefined names that are not `op1f_*` | none |
-| `publish_check.py --forms-only /Users/jonah/open-field-eq` | 106 files: 0 refused, 105 passed, 1 not judged; answer 0 |
+| `publish_check.py --forms-only /Users/jonah/open-field-projects/zooq` | 106 files: 0 refused, 105 passed, 1 not judged; answer 0 |
 | `git ls-files -- '*.png' '*.ppm'` | prints nothing |
 
-The pack: `/Users/jonah/open-field-eq/out/eq.pack`, 178,208 bytes, SHA-256 `b4232047881fe7ae6330735e0e2125cb51a03de70dda368b082a3a4145782fe1` (first 8 hex `b4232047`, as CONTEXT.md says).
+The pack: `/Users/jonah/open-field-projects/zooq/out/eq.pack`, 178,208 bytes, SHA-256 `b4232047881fe7ae6330735e0e2125cb51a03de70dda368b082a3a4145782fe1` (first 8 hex `b4232047`, as CONTEXT.md says).
 
 Sheets in the scratchpad (not in a repository): `/private/tmp/claude-501/-Users-jonah-open-field-eq/504019db-5300-4e15-88dc-20e29211ba3d/scratchpad/p7-preview/` (`animal-NAME@2x.png` for the 14, `roster@2x.png`, `silent@2x.png`, `playing@2x.png`, `animals-gain@2x.png`, `animals-off-band@2x.png`, `animals-effect-off@2x.png`, with 1x twins) and `.../p7-preview-lift34/` (silent and playing with the whale lifted). They were not rendered again after the answer: nothing was redrawn or changed, and the generated header is byte-identical, so they are the sheets Jonah judged.
 

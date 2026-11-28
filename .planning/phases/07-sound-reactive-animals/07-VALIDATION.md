@@ -21,7 +21,7 @@ created: "2026-11-27"
 |----------|-------|
 | **Framework** | Plain C++ programs with `check()`/`verdict()` lines ending PASS or FAIL, as `tests.cpp` and `tests_page.cpp`; no external framework |
 | **Config file** | none |
-| **Quick run command** | `clang++ -std=c++14 -O2 -Wall -o /tmp/eq_page_tests /Users/jonah/open-field-eq/tests_page.cpp && /tmp/eq_page_tests` |
+| **Quick run command** | `clang++ -std=c++14 -O2 -Wall -o /tmp/eq_page_tests /Users/jonah/open-field-projects/zooq/tests_page.cpp && /tmp/eq_page_tests` |
 | **Full suite command** | The CLAUDE.md commands (card, `build3`, `tests.cpp`, `tests_page.cpp`, `publish_check --forms-only`), plus `python3.12 -I gen_animals.py` twice with `cmp`, `clang++ -std=c++11 -Wall -Werror -fsyntax-only tests_page.cpp`, and the Blackfin UND/stack checks |
 | **Estimated runtime** | ~1 second for the quick run, ~20 seconds for the full suite |
 

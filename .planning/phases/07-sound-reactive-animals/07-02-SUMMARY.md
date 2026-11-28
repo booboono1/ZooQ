@@ -120,7 +120,7 @@ Ran, with results:
 - `tests_page.cpp`: c++11 `-Wall -Werror -fsyntax-only` exits 0; c++14 build and `/tmp/eq_page_tests`: `0 failure(s)`.
 - `pack_build.py build3` (twice: before version 9, and as version 9): builds, 48,196 bytes. `bfin-elf-objdump -t build/eq.cpp.o | grep '\*UND\*' | grep -v ' op1f_'`: empty (all undefined names are `op1f_*`). `eq_process`'s `LINK` is 0x198, **408 bytes** (limit 512; the plan's guard value was 396 for version 8).
 - `pack_build.py card` after `rm -f`: `eq_card.s` carries `0x44524143, 64, 10, 9`.
-- `python3.12 -I tools/publish_check.py --forms-only /Users/jonah/open-field-eq`: `98 file(s): 0 refused, 97 passed, 1 not judged`, answer 0.
+- `python3.12 -I tools/publish_check.py --forms-only /Users/jonah/open-field-projects/zooq`: `98 file(s): 0 refused, 97 passed, 1 not judged`, answer 0.
 - `python3.12 -I gen_animals.py` again: `eq_animals.h` byte-identical to the copy kept in the scratchpad; last line `cover: 4524 bytes, 1 of 14 animals drawn, projected for 14: 63336 (limit 160000), COVER_BITS 8`.
 - The listing of `build/eq.cpp.o` (`/private/tmp/claude-501/-Users-jonah-open-field-eq/504019db-5300-4e15-88dc-20e29211ba3d/scratchpad/p7-listing/`) and the checksum program (`.../scratchpad/p7-v8/`) are in the scratchpad only, in neither repository.
 

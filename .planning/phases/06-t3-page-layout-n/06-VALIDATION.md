@@ -21,7 +21,7 @@ created: "2026-11-26"
 |----------|-------|
 | **Framework** | Plain C++ programs with `verdict()`-style checks, as `tests.cpp`; no external framework |
 | **Config file** | none |
-| **Quick run command** | `clang++ -std=c++14 -O2 -Wall -o /tmp/eq_page_tests /Users/jonah/open-field-eq/tests_page.cpp && /tmp/eq_page_tests` |
+| **Quick run command** | `clang++ -std=c++14 -O2 -Wall -o /tmp/eq_page_tests /Users/jonah/open-field-projects/zooq/tests_page.cpp && /tmp/eq_page_tests` |
 | **Full suite command** | The four commands in `CLAUDE.md` (card, pack build, `tests.cpp`, `publish_check --forms-only`), plus the quick run and `clang++ -std=c++11 -Wall -Werror -fsyntax-only tests_page.cpp` |
 | **Estimated runtime** | ~1 second for the quick run, ~15 seconds for the full suite |
 

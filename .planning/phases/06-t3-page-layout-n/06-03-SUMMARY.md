@@ -108,7 +108,7 @@ Task 2, Q and type, the medium face, what ends a readout (commits `05500a2` red 
 
 ## What ran, and where (nothing ran on the unit)
 
-All on the Mac, in this worktree (`/Users/jonah/open-field-eq/.claude/worktrees/agent-a5c6a45eb37009604`):
+All on the Mac, in this worktree (`/Users/jonah/open-field-projects/zooq/.claude/worktrees/agent-a5c6a45eb37009604`):
 
 - Red before green: the two test commits were run to a compile failure first (missing `eq_gain_text` and friends; missing `eq_q_text` and `eq_readout_pick`).
 - `clang++ -std=c++14 -O2 -Wall -o <scratch>/eq_page_tests tests_page.cpp && <scratch>/eq_page_tests`: every line PASS, "0 failure(s)". The R. checks cover gain texts, eq_has_gain, eq_gain_after for every kind, the timer at 1000 / 2000 / 0xFFFFFC00, the gain corners (blue, greyed, over the off style, effect off), eq_q_text for all 13 kinds, eq_readout_pick, Q corners on every cut at every Q with ink rows and edges, the type corners and underline, two readouts at once, and the faces' coverage. A. now also paints every offered kind of every band with every readout (140 scenes) and all four corners at their widest at once: 0 faults. P. ran over 234 scenes: 0 palette faults, 0 stray pixels.
