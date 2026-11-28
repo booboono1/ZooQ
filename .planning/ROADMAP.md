@@ -95,7 +95,7 @@ Plans:
   2. A boosted band's animal is visibly livelier; silent or disabled bands are still
   3. Metering adds a measured cost and the declared cycles still hold, with 0 overs in the log
   4. The frame time with the animals is measured on the unit
-**Plans**: 11 plans (7 executed; 07-08 to 07-11 close UAT gap G-07-10)
+**Plans**: 11 plans (7 executed; 07-08 to 07-11 address UAT gap G-07-10)
 Plans:
 **Wave 1**
 - [x] 07-01-PLAN.md — Tracer: blue's sound moves our own whale end to end (metering in eq_block, one word a band, the reaction on now->ms, eq_animals_fill, generated masks, eq_paint_animals); the two-layer rasteriser, the whale's spray, the cover projection and its 4-bit remedy
