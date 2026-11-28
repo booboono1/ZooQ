@@ -2,23 +2,24 @@
 phase: 07-sound-reactive-animals
 plan: 10
 subsystem: eq-unit-run
-tags: [version-10, unit-run, g-07-10, log-id-9, not-version-10]
+tags: [version-10, unit-run, g-07-10, log-id-9, second-try]
 
 requires:
   - phase: 07-sound-reactive-animals
     provides: plan 07-09's version 10 pack (out/eq.pack, 179,108 bytes, SHA-256 first 8 hex bf9d0af7) and the id 9 log line
 provides:
-  - CONTEXT.md: the log that came back for the version 10 run, recorded as what it is (it does not show version 10), with its figures
+  - CONTEXT.md: the eq v10 row in "What ran on the unit" and the version 10 unit results (first try kept as history, second run recorded)
+  - the figures plan 07-11's decision on the declared cycles rests on
 affects: [07-11]
 
-status: incomplete   # the plan's purpose (a version 10 measurement) was not achieved; see "What was not achieved"
+status: complete
 
 actuals:
-  tokens: 2974       # chars/4 over the lines added to CONTEXT.md (11,894 characters)
-  tasks: 1           # Task 1 (Jonah's unit run) was done by him; Task 2 was done as far as the log allowed
-  commits: 1         # measured: git rev-list --count 5c1bcba..HEAD at the time this file was written (the docs commit follows)
+  tokens: 9700       # chars/4 over the lines added to CONTEXT.md in the two tries (about 11.9k + 26.9k characters)
+  tasks: 2           # Task 1 was done by Jonah twice (two runs); Task 2 done on the second log
+  commits: 4         # measured: git rev-list --count 5c1bcba..HEAD at the time this file was written (the summary and state commits follow)
 plan_head_before: 5c1bcbaef12b1069c40613f55365f97b84e36205
-plan_head_after: 9eb3b47559576d38e11887e7773cf5d49ee86d6b
+plan_head_after: aa5dadababf9ebbcc215d09f870ac905da38f616
 
 tech-stack:
   added: []
@@ -29,9 +30,10 @@ key-files:
   modified: [CONTEXT.md]
 
 key-decisions:
-  - "The log is not recorded as an 'eq v10' row: it has no id 9 line, which only version 10 writes, so its figures are not version 10's; the row says so and sits under a different label"
-  - "G-07-10 stays open and untested; no decision figures for plan 07-11 exist from this run"
-  - "The plan's own verify grep for the 'eq v10' row is left at 0 on purpose (a row of that form would present version 9 figures as version 10's)"
+  - "The first log (12.16.57) was not recorded as an 'eq v10' row: no id 9 line, so not version 10; it stays in CONTEXT.md as history under its own label"
+  - "The second log (12.35.36) is version 10 (12 id 9 lines) and has the 'eq v10' row; the install is shown by the door lines of log 12.28.58 (eq.pack 179,108 bytes moved over 178,208)"
+  - "G-07-10's truth as written holds on this log (no spoken over; 75,168 the largest own call at 10 sections), but it rests on one 10-section window and about 6 s of steps; whether that closes it is Jonah's decision at plan 07-11, so it is not declared closed here"
+  - "recipe.json and every source untouched: the declaration (80,000) and version (10) are Jonah's decision at plan 07-11"
 
 requirements-completed: []
 
@@ -41,96 +43,109 @@ coverage:
     requirement: "ANIM-03"
     verification:
       - kind: other
-        ref: "log 12.16.57 (scratchpad only): 14 id 5 lines, 14 id 7 lines, 0 id 9 lines; the run is not shown to be version 10"
-        status: fail
+        ref: "log 12.35.36 (scratchpad only): 12 id 9 lines; base most 64,489 in 10 spoken periods, 0 over, none spoken after 257.1 s; own most at 10 sections 75,168 (1 window); metering 1,295 to 1,335 on average"
+        status: pass
     human_judgment: false
-    rationale: "No figure of version 10 exists. Nothing here is evidence for or against the fix."
+    rationale: "Measured on the unit. Limits: one 10-section window, about 6 s of steps, no three 30 s stretches, no frequency turn shown, the base's own most in the worst-case periods not read (only that it had no over)."
   - id: G2
     description: "What Jonah heard at the fades (HP24 to HP36, with and without a frequency turn)"
     requirement: "ANIM-03"
     verification:
       - kind: human
-        ref: "Jonah's reply: the zip's path only"
-        status: not_run
+        ref: "Jonah's words: \"smooth, same as version 9 both ways\""
+        status: pass
     human_judgment: true
-    rationale: "Not stated in his reply; not invented"
+    rationale: "Heard on the unit, in his words; no cycle figure goes with it, and the log has no line that shows a frequency turn."
 ---
 
 # Phase 7 Plan 10: The version 10 unit run Summary
 
-**The log Jonah sent for the version 10 run does not show version 10 (no id 9 line anywhere in it), so there is no version 10 measurement and G-07-10 is neither closed nor tested; the log's figures are recorded as what they are.**
+**Version 10 ran on the unit in the worst-case steps and the base spoke no over: its largest period most is 64,489, the eq's own largest call is 75,168 at 10 sections (one window), the metering costs about 1,330 a call, and Jonah heard "smooth, same as version 9 both ways". It rests on a short run, so closing G-07-10 and the declaration are left to plan 07-11.**
 
 ## What was done
 
-- Task 1 (Jonah's unit run): done by him. His reply was the zip's path, `/Users/jonah/Downloads/op1-field-logs-2026-11-28_12.16.57.zip`, and nothing else. **What he heard at step 5 is not stated in his reply**; it is recorded as not stated, not invented.
-- Task 2: the zip was unzipped into a new empty folder in the session scratchpad (`$SCRATCH/v10-log`, outside any repository; scripts in `$SCRATCH/v10-scripts`). Three logs: 04.20.08 and 04.27.53 (earlier, version 9) and 12.16.57 (the run for this plan). The record was written to `CONTEXT.md` (commit 9eb3b47): a row after the v9 worst-case row, the version 10 paragraph's heading changed (no log shows it on the unit), the `out/eq.pack` row changed (not shown running on the unit), and a new paragraph, "What came back for the version 10 run", with the figures and what they do not show.
-- Nothing in `recipe.json` or any source changed (`"cycles": 80000` and `"version": 10` still count 1 each). Nothing of the log is in a repository.
+- **Task 1 (Jonah's runs), twice.** First run: his reply was the zip's path (`op1-field-logs-2026-11-28_12.16.57.zip`) and the log had no id 9 line (not version 10; recorded at commits 9eb3b47, 47e6040, c1462ab, kept as history). The coordinator then asked him to check `out/eq.pack` (179,108 bytes, SHA-256 first 8 hex `bf9d0af7`) was installed and the unit restarted, and to run steps 2 to 6 again. Second run: his reply was the zip's path (`op1-field-logs-2026-11-28_12.35.36.zip`); **what he heard at step 5 came afterwards, in his words: "smooth, same as version 9 both ways"** (heard on the unit, not measured).
+- **Task 2 on the second zip.** Unzipped into a new folder in the session scratchpad (`$SCRATCH/v10-log2`, outside any repository; my scripts in `$SCRATCH/v10-scripts2`, run with `python3.12 -I` and the log path as an argument). Four logs. The record is in `CONTEXT.md` (commit aa5dada): the "eq v10" row in "What ran on the unit" (one line, in the plan's form; the grep prints 1), the version 10 paragraph's heading (now on the unit 2026-11-28), the `out/eq.pack` and `recipe.json` rows (tried on the unit), the first try's paragraph labelled as such, and a new paragraph for the second run with the figures. Nothing of any log is in a repository.
+- Nothing in `recipe.json` or any source changed (`"cycles": 80000` and `"version": 10` count 1 each; `not yet on the unit` counts 1).
 
-## What the log shows (12.16.57, 11.6 to 194.2 s, begins mid-line, ends with no shutdown line)
+## What the logs are
 
-**It is not version 10.** `eq.cpp` writes an id 9 line after every id 5 line (cap 256); the log has 14 id 5 lines, 14 id 7 lines, **0 id 9 lines** (and none in the other two logs). `out/eq.pack` carries the line's text (checked with `strings`: 1 match; `out/eq-v9.pack`: 0). The metering matches version 9's (7 steady sections: 1,775 to 1,812 here, 1,803 to 1,821 at version 9 in 04.20.08), so the unit most likely ran version 9; the log cannot say why (pack not copied, copy not finished, restart not done, other): it has no loader line for `eq` and no door move of a pack.
+| Log | Span in the log | What it is |
+|---|---|---|
+| 12.16.57 | 11.6 to 357.0 s (a longer copy than the first try's, which stopped at 194.2 s) | The first try: 0 id 9 lines, 13 `effect: 'eq'` lines (most 67,612, 0 over), no door move of a pack: the pack was not copied in that boot. The first try's conclusion stands. |
+| 12.23.03 and 12.28.58 | 10.8 to 356.9 s and 357.2 to 507.4 s: one boot in two files | No id 9 line; the unit ran the pack in place (178,208 bytes). 12.28.58 holds the install: `eq.pack` 179,108 bytes begun at 500.8 s, kept at 501.5 s, moved into place replacing 178,208 at 505.6 s, shutdown at 507.4 s. Its last two `effect: 'eq'` lines (129,805 with 45 over at 499.3 s, 145,267 with 118 over at 505.4 s) are the install's seconds (the vu stage shows overs in the same periods, and the eq's own mosts at 503.5 s are 7,262 and 57,285): version 9's code, not part of the version 10 run, not shown to be the eq's work. |
+| 12.35.36 | 9.6 to 296.5 s | **Version 10**: 12 id 9 lines, 12 id 5, 12 id 7. No shutdown line (it ends while running). |
 
-**It is also a short run.** Worst-case set-up at 159 to 169 s (red clicks and press+turn to kind 3; grey and ochre shift+turn to gain 24); red's kinds stepped 3, 2, 1, 0, 0, 1, 2, 3 at 185.6 to 186.8 s; no blue (band 1) gesture line in the first 64 (the cap ends at 186.8 s). The plan's three 30 s stretches are not in it; about 10 s of worst case follows the set-up.
+## What the version 10 log shows (12.35.36)
 
-### By section count (id 5, id 7: version 9's text; the id 9 column is empty)
+### By section count (eq's own whole call, id 9; windows that had a call at that count), with version 9's figures beside
 
-| Sections most | Window (s) | Setting up most | Filtering most | Sum of the two | Metering avg / most | id 9 most | Version 9 (04.20.08) |
-|---|---|---|---|---|---|---|---|
-| 7 steady | 6 windows, 17.3 to 136.2 s | 2,844 to 10,550 | 55,095 to 57,244 | - | 1,775 to 1,812 avg | not written | 7: filtering 47,282 to 47,585 avg, 53,794 to 54,035 most; metering 1,803 to 1,821 avg |
-| 8 | 186.7, 191.2 | 8,320, 7,034 | 59,971, 59,669 | 68,291, 66,703 | 2,211 / 3,420; 2,387 / 8,462 | not written | 8: filtering 61,648 to 63,103 most, setting up 3,013 to 7,394 most |
-| 9 | 162.9 | 8,437 | 67,516 | 75,953 | 1,807 / 2,686 | not written | not reached |
-| 10 | 188.2 (1 window) | 7,784 | 74,714 | 82,498 | 2,397 / 8,887 | not written | 74.4 s: 7,617 + 73,088 = 80,705; 80.4 s: 7,967 + 72,891 = 80,858 |
-
-### The periods (base, `effect: 'eq' this period`)
-
-| Period | Most | Average | Over | Version 9 (04.20.08) |
+| Sections | Windows | id 9 most a call | Setting up / filtering most (id 5, where a window reached the count) | Version 9 (04.20.08, from id 5) |
 |---|---|---|---|---|
-| 21.2 s | 63,836 | 53,576 | 0 | 15 lines: most 87,599, 3,032 to 60,758 on average, 11 over in 6 of 15 periods |
-| 25.7 s | 60,363 | 53,119 | 0 | |
-| 30.1 s | 62,580 | 52,939 | 0 | |
-| later | not written | | an over would be written (the base's quiet gate speaks any period with an over); none was | |
+| 5 | 2 | 41,328 to 45,475 | | |
+| 6 | 3 | 47,377 to 54,822 | | |
+| 7 | 12 | 58,830 to 63,649 (eight at 58,830 to 59,663, four at 61,843 to 63,649) | 2,952 to 13,917 / 56,133 to 58,221 | filtering 53,794 to 54,035 most |
+| 8 | 1 | 63,547 | | filtering 61,648 to 63,103 most |
+| 9 | 3 | 72,006, 72,855, 73,323 | 8,329 / 65,573 (260.0 s) | |
+| **10** | **1 (263.0 s)** | **75,168** | 8,292 / 69,722 | 7,617 / 73,088 (74.4 s), 7,967 / 72,891 (80.4 s): sums 80,705 and 80,858 |
 
-The base's period most is known for 3 periods only. Every period with an over is named in `CONTEXT.md`: there is none in this log, so there is no over to account for.
+### The base's periods (`effect: 'eq' this period`)
+
+| | Version 10, log 12.35.36 | Version 9 worst case, log 04.20.08 |
+|---|---|---|
+| Lines spoken | 10 (17.9, 29.2, 33.6, 38.1, 42.5, 138.0, 243.5, 248.0, 252.6, 257.1 s), all at 7 sections | 15 |
+| Most | 59,705 to **64,489** | 87,599 (3,032 to 60,758 on average) |
+| Average | 53,333 to 53,755 | |
+| Overs | **0** | 11 in 6 of 15 periods (80,863 to 82,091 in the 10-section periods) |
+| After 257.1 s | none spoken: about 8 complete periods (to about 293 s) and an unfinished one; an over is "activity" in the base's quiet gate, so none had one. The base's own most there is **not read**. | |
+
+### The three figures plan 07-11 needs
+
+| Figure | Version 10 | Version 9 |
+|---|---|---|
+| Largest id 9 most at 10 sections | **75,168** (1 window; 9 sections: 72,006 to 73,323 over 3) | not available (no id 9 line) |
+| Largest quiet residual | **about 1.0k**: 701 (clean window), 840 and 1,004 (the window begins a few tenths of a second before its period) | 0.4k to 1.4k |
+| Largest base period most | **64,489** (10 spoken periods) | 87,599 |
+
+Arithmetic, not measured: 80,000 less 75,168 is 4,832; less the residual (0.7k to 1.0k, or 1.4k) 3.4k to 4.1k remain at 10 sections. The 7-section windows show spikes up to about 4.6k above their steady 59k (what raised them is not read); the same size on a 10-section call would reach about 80.6k.
 
 ### Other
 
-- Frame time with the page up: 8 windows wholly inside 153.7 s to the end: 4,644,170 us in all over 2,048 calls, average 2.27 ms, least 1,668 us, most 9,918 us. Paint refusals 0, no `is left out`.
-- The 04.27.53 log (740 s; not recorded before by name): no id 9 line, the eq's page never up, 7 sections steady, 9 base lines, one over: **80,407 at 67.65 s**, a steady 7 sections where the eq's two mosts add to about 56,700, so about 23,700 of that call came from outside the eq's own work (the same kind as version 9's 87,599).
-
-## Figures plan 07-11 needs
-
-| Figure | From this run |
-|---|---|
-| Largest id 9 most at 10 sections | **not available** (no id 9 line) |
-| Largest quiet residual | **not available** (it is defined against the id 9 figures) |
-| Largest base period most | 63,836 (3 periods only), against version 9's 87,599 |
-| Metering's average | 1,775 to 2,397: no lower than version 9's (1,803 to 1,821 at 7 sections; 2,372 to 2,402 at 7 to 8) |
-| What Jonah heard at the fades | not stated in his reply |
+- **Metering (id 7):** 1,295 to 1,335 on average (1,327 to 1,335 in 11 of 12 windows; 1,329 to 1,333 at 5 to 10 sections, so it no longer rises with the sections), 1,751 to 7,512 most. Version 9: 1,803 to 1,821 at 7 sections, 2,372 to 2,402 at 7 to 8. About 480 and 1,050 less a call; the levels differ between runs.
+- **Frame time with the page up:** 9 windows wholly inside 261.5 to 296.5 s: 5,130,851 us over 2,304 calls, average 2.23 ms, least 1,695 us, most 10,181 us. No paint refusal, no `is left out`, no switch-off.
+- **What the run was:** 50 gesture lines in 259.1 to 272.7 s. Blue one pass (HP36 to HP6 and back, 259.1 to 260.7 s); red LP24, LP36, notch, LP36, LP24 (262.3 to 264.4 s, ending at LP24); grey to +12 dB (267.0 to 268.3 s); red's Q (271.9 to 272.7 s); then **24 s with no gesture**. So about 6 s of steps and one 10-section window, not three 30 s stretches, and no line shows a frequency turn.
+- **What Jonah heard:** "smooth, same as version 9 both ways": the HP24/HP36 change as smooth as at version 9, with and without a frequency turn. Heard, not measured; the log shows no frequency turn, so it neither backs nor contradicts the "with a turn" half.
 
 ## Does G-07-10's truth hold?
 
-**Not shown.** The run is not a version 10 run, so there is no version 10 figure under or over 80,000. The 3 spoken periods with 0 over, and no spoken over in the rest, are what (apparently) version 9's code did in a short, partly set-up run; they are not evidence the fix works and are not to be set against version 9's 11 overs. G-07-10 is not closed here. Plan 07-11's decision on the declared cycles has no measured figure from version 10 to rest on.
+As written: **yes on this log**. No period was spoken with an over, so no period's most passed 80,000, and the worst case reached (10 sections) is 75,168 by the eq's own call. It is **not** declared closed here: it rests on one 10-section window and about 6 s of steps in a 37 s stretch, with no frequency turn in the log, the base's own most in the worst-case periods unread, and outside spikes (version 9's 87,599; 80,407 at 67.65 s in log 04.27.53) not excluded by 37 s. Plan 07-11 takes Jonah's decision (is this coverage enough, run the three 30 s stretches, the declaration).
 
 ## Deviations from Plan
 
-**1. [Plan outcome, not a code deviation] No "eq v10" row.** The plan's acceptance grep for the row of that form prints 0 and is left so: the log's figures are not version 10's. In its place a row labelled "eq, log 12.16.57 (sent for the version 10 run ...: the log does not show version 10)" is in the same table with the same columns. The plan's `not yet on the unit` count prints 1 (as the criterion asks), but for a different reason than the plan intended: the version 10 paragraph's heading now reads "no log yet shows it running on the unit" rather than "on the unit DATE". The grep alone would misread this; the text does not.
+**1. [Plan outcome, not a code deviation] Two tries.** The first log was not version 10 and was recorded as such; a second run was asked of Jonah and recorded here. The first-try record stays in CONTEXT.md and is not erased.
 
-**2. [Rule 4-like, reported not decided] What to do next is Jonah's.** The next step needs the unit (copy `out/eq.pack` again and show it loaded, then the three 30 s stretches), which only Jonah does. Not asked of him here.
+**2. [Plan outcome] The run is shorter than the plan's.** The plan asks for three stretches of about 30 s; the log has about 6 s of steps and a 24 s quiet tail. Recorded as the log shows it; not hidden in the row.
+
+**3. [Judgement] G-07-10 not declared closed.** The truth holds as written on the log, but the plan's own backstop leaves the decision to plan 07-11, so the summary says what holds and what the log does not cover.
 
 ## Open items for plan 07-11 (or Jonah)
 
-- Ask Jonah what he heard at step 5 (not stated in his reply).
-- Ask whether he copied `out/eq.pack` (179,108 bytes, SHA-256 first 8 hex `bf9d0af7`), whether the install finished and the unit restarted; the next log should carry an id 9 line (the check) and should start before `eq`'s loader line if he can send it from the first seconds.
-- If he runs it again: blue's HP24 / HP36 steps and the three 30 s stretches must be in the log (the gesture lines stop at 64, so the section counts and the id 9 line stand in for them).
+- Whether one 10-section window and about 6 s of steps are enough to close G-07-10, or whether to run the three 30 s stretches (and frequency turns during fades) on the unit.
+- The declaration (still 80,000, at most 84,000): this run's figures are above.
+- What Jonah heard at step 5 is **recorded** ("smooth, same as version 9 both ways"); it is no longer open.
 
 ## What was not tried
 
-Nothing on the unit was touched, copied or started by this plan. No Mac test or build was run (nothing was built); no source changed.
+Nothing on the unit was touched, copied or started by this plan; no Mac test or build was run (nothing was built); no source changed. The residual's clean window is one; the other two are indicative.
+
+## Known Stubs
+
+None (documentation only).
 
 ## Self-Check
 
-- `CONTEXT.md` changed in commit 9eb3b47 only (git status clean apart from `.planning/state.json`, which was untracked before).
-- `recipe.json`: `"cycles": 80000` 1, `"version": 10` 1.
-- Log in the scratchpad only: `$SCRATCH/v10-log` is outside any git repository.
+- `CONTEXT.md` changed only in commits 9eb3b47 and aa5dada (`git status` clean apart from `.planning/state.json`, untracked before).
+- The row-form grep prints 1; `not yet on the unit` prints 1; `"cycles": 80000` prints 1; `"version": 10` prints 1.
+- Logs in the scratchpad only (`$SCRATCH/v10-log`, `$SCRATCH/v10-log2`), outside any git repository.
 
-## Self-Check: PASSED (for what was claimed: the record and its limits); the plan's measurement is not achieved
+## Self-Check: PASSED

@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 07
 current_phase_name: Sound-reactive animals
 status: executing
-stopped_at: "07-10: Task 2 done as far as the log allowed; plan not complete (log is not version 10)"
-last_updated: "2026-11-28T11:58:00.107Z"
+stopped_at: Completed 07-10-PLAN.md
+last_updated: "2026-11-28T12:19:54.546Z"
 last_activity: 2026-11-28
 last_activity_desc: Phase 07 execution started
-state_head: 47e60404b510ca1c4ef7acf2b35063204f3d975c
+state_head: aa5dadababf9ebbcc215d09f870ac905da38f616
 progress:
   total_phases: 8
   completed_phases: 6
   total_plans: 21
-  completed_plans: 19
+  completed_plans: 20
   percent: 75
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-11-27)
 ## Current Position
 
 Phase: 07 (Sound-reactive animals) — EXECUTING
-Plan: 10 of 11
+Plan: 11 of 11
 Status: Ready to execute
 Last activity: 2026-11-28 — Phase 07 execution started
 
@@ -67,6 +67,7 @@ Decisions are logged in the PROJECT.md Key Decisions table. The ones that affect
 - [Phase 07]: 07-09: Eq.ran counts the sections a block filtered before a fade's count moves on, so a fade's last block reads 10 where version 9's count read 8; eq_process times its whole call and the log gets an id 9 line (the most call at each section count 0 to 10), 256 at most
 - [Phase 07]: 07-09: the metering is written out straight (2 and 6 instructions a frame metered against version 9's 6 and 10 by 07-02's count); the levels stay bit-identical; eq_process LINK 408, sizeof(Eq) 2,596, the pack 179,108 bytes (bf9d0af7), not tried on the unit
 - [Phase 07]: 07-10: the log sent for the version 10 run (12.16.57) has no id 9 line, so it is not shown to be version 10 (metering matches version 9's); recorded in CONTEXT.md as such, no 'eq v10' row; G-07-10 neither closed nor tested; what Jonah heard at step 5 not stated
+- [Phase 07]: 07-10: second run (log 12.35.36) is version 10: base most 64,489 with 0 over, the eq's own most at 10 sections 75,168 (1 window), metering 1,295 to 1,335; Jonah heard 'smooth, same as version 9 both ways'; G-07-10 not declared closed (one 10-section window, about 6 s of steps), plan 07-11 decides
 
 ### Pending Todos
 
@@ -80,7 +81,7 @@ None yet.
 - [Phase 6] Code review WR-01: an expired readout is never cleared, so it shows again after about 24.85 days with the page up. A one-line fix plus a test; still open (06-REVIEW-DISPOSITION.md)
 - [Phase 6] The base's cap of 64 gesture log lines hid the held and shift+click lines in the v8 log
 - Jonah's request: finer frequency turns with acceleration, for every band and type. Not yet in a phase
-- [Phase 07] Plan 07-10 not complete: no version 10 measurement exists (log 12.16.57 shows no id 9 line). Jonah to confirm the pack was copied and loaded and run the worst case again; plan 07-11's decision on the declared cycles has no version 10 figure yet
+- [Phase 07] Resolved at plan 07-10's second run (log 12.35.36 shows version 10): the first log had no id 9 line. G-07-10 is not declared closed: the version 10 figures rest on one 10-section window and about 6 s of steps; plan 07-11 takes Jonah's decision on them and on the declared cycles
 
 ## Deferred Items
 
@@ -90,8 +91,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-28T11:57:59.892Z
-Stopped at: 07-10: Task 2 done as far as the log allowed; plan not complete (log is not version 10)
+Last session: 2026-11-28T12:19:54.331Z
+Stopped at: Completed 07-10-PLAN.md
 Resume file: None
 
 ## Performance Metrics
@@ -107,3 +108,4 @@ Resume file: None
 | Phase 07 P07 | not timed | 2 tasks | 1 files |
 | Phase 07 P08 | three sessions, 06:10 to 06:29 on the last | 3 tasks | 5 files |
 | Phase 07 P09 | one session, not timed as a run | 3 tasks | 5 files |
+| Phase 07 P10 | 2 tries | 2 tasks | 1 files |
