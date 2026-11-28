@@ -1,132 +1,99 @@
 ---
 phase: 07-sound-reactive-animals
-reviewed: 2026-11-27T00:00:00Z
+reviewed: 2026-11-28T00:00:00Z
 depth: standard
-files_reviewed: 8
+files_reviewed: 4
 files_reviewed_list:
   - eq_filter.h
   - eq.cpp
-  - eq_react.h
-  - eq_page.h
-  - gen_animals.py
   - tests.cpp
-  - tests_page.cpp
   - recipe.json
 findings:
   critical: 0
-  warning: 3
-  info: 7
-  total: 10
+  warning: 2
+  info: 3
+  total: 5
   necessity: 1
 status: issues_found
 ---
 
 # Phase 7: Code Review Report
 
-**Reviewed:** 2026-11-27
+This file supersedes the earlier round's 07-REVIEW.md (2026-11-27); 07-REVIEW-DISPOSITION.md recorded that round's findings.
+
+**Reviewed:** 2026-11-28
 **Depth:** standard
-**Files Reviewed:** 8
+**Files Reviewed:** 4
 **Status:** issues_found
 
 ## Summary
 
-Reviewed the changes since 458ad29 in the eight listed files. `eq_animals.h` and `eq_card.s` are generated and were left out; the generator `gen_animals.py` was reviewed instead. Both Mac test programs were rebuilt and run here (`tests.cpp` and `tests_page.cpp`, both 0 failures). That shows the Mac logic is consistent. It is not evidence that the unit works.
+Scope: `git diff 3d69ce8..HEAD` over `eq_filter.h`, `eq.cpp`, `tests.cpp` and `recipe.json`. That covers plan 07-08 (`eq_trade` at a fade start), plan 07-09 (`Eq.ran`, the whole-call timing, `cost_by`, the id 9 line, the straight-line metering) and the version bump to 10. `eq_card.s` was not reviewed by hand. Nothing was run: this is a read of the source and the summaries. No Mac test or Blackfin build was repeated.
 
-The audio-thread additions follow the project rules. The metering in `eq_filter.h` uses no float, no 64-bit multiply and no division. Its only loops are fixed 16-iteration loops over `int` arrays, and it adds about 108 bytes to `Eq`. `sizeof(Eq)` is 2592 (limit 4096, asserted at `eq.cpp:40`). Nothing is logged or waited on in `eq_process`. The sound path is not written (the `EQ_V8_SUM` checksum test covers this). Level maths is bounded: `eq_level_for` holds the word to 2^28, then `(word >> 8) * 1019` stays below 2^30. The comp table index is at most 24, and the table has 25 entries. The 4-bit unpack buffer (`EQ_ANIMAL_UNPACK_MOST`) is computed as the largest even-rounded `w*h`, and the packer pads odd counts, so there is no overrun. The frame function writes no file in the new code.
+The audio-thread code is sound. I traced the following and found no defect:
 
-No Critical issues were found. The Warnings are about the declared audio cost, the per-frame paint cost and a duplicated constant. The Info items are weaker.
+- **`eq_trade`.** It swaps `b.c` with `b.o` and `c_at` with `o_at` together, so each filter keeps the key it was worked out for. The key is `(kind, pos, rpos, gpos)` and `eq_filt_at` is a pure function of it, so a stale or idle filter that is traded can only miss the cache and be worked out again. It can never be used wrongly.
+  - `EqFilt` holds only `int`/`u32` members: `EqCoef` is three `int`, `EqSvf`, `EqPole` and `EqMix` are built from `EqCoef`, and `kind` and `sections` are `u32`. There is no padding and no aliasing hazard in the word-wise swap.
+  - It puts no `EqFilt` temporary on the frame.
+- **`Eq.ran`.** It is zeroed in `eq_clear` and at the head of each block, and filled in the same loop and under the same skip condition as the one the filtering loop uses (`(OFF && !fading) || idle` against `(OFF && fade >= BLOCKS) || idle`), so the two agree. It is counted before `++fade`, so a fade's last block counts both kinds. The maximum is 10 (HP36 or LP36 fading to a 2-section kind, 5, plus two bells and the other band's 3), so the `at = sections > 10 ? 10 : sections` clamp and the 11-entry arrays are in bounds.
+- **`state_bytes`.** `sizeof(Eq)` is 2,596 bytes against `state_bytes` 4096 and `static_assert(sizeof(Eq) <= 4096)`.
+- **The straight-line metering.** The offsets `p[4j]` for j = 0 to 15 with `p = x + off`, off <= 3, reach `x[63]` at most, and the metering runs only when `n == 64`. It matches the loop it replaced.
+- **`cost_by` and `whole`.** The wrap of the 32-bit CYCLES counter is handled by unsigned subtraction.
+- **The id 9 line.** 11 `%u` against 11 arguments. It is about 130 characters, inside the logger's roughly 260 cut (docs/base.md).
+
+What is left is a dead cap that the new code adds and its comment misdescribes, a "worst window always shows" rule that one outlier defeats, and three minor points.
 
 ## Warnings
 
-### WR-01: Declared 80,000 cycles was not re-shown for the worst case after the metering was added
+### WR-01: `WHOLE_SAID_MOST` and `whole_lines` (and `METER_SAID_MOST`) are caps that can never fire
 
-**File:** `recipe.json:38` (`"cycles": 80000`), with the cost added at `eq_filter.h:620-630`
-**Issue:** The metering adds 2,356 to 2,399 cycles on average with 4 or 5 sections running, and 7,000 to 8,467 in the spikes (CONTEXT.md lines 253 and 156). The declared figure stayed at 80,000, the value fixed before the metering existed.
+**Category:** necessity
+**File:** `eq.cpp:553, 575-582` (enums at `eq.cpp:34-35`)
+**Issue:** `say_cost` increments `cost.lines` and returns past 256. `cost.metering_lines` and `cost.whole_lines` are incremented only after that return, once per line and in lockstep with `lines`, so `whole_lines == lines <= 256 == WHOLE_SAID_MOST` at every test. The same holds for `metering_lines` against `METER_SAID_MOST`, which was already dead before this change. The new `if (++cost.whole_lines <= (u32)WHOLE_SAID_MOST)` is therefore always true, and the comment's "under a cap of its own" and 07-09's claim that "the id 7 cap ending no longer stops it" describe a state that cannot occur. The id 7 cap never ended earlier than the id 5 cap, so the early `return` the plan removed never fired separately either. This is a phantom requirement and a cargo-culted copy of the id 7 guard: two counters, two enums and two compares on the frame path that guard nothing. It also misleads a reader into thinking the id 9 volume is bounded independently of the id 5 line.
+**Fix:** Drop `metering_lines`, `whole_lines`, `METER_SAID_MOST` and `WHOLE_SAID_MOST`, and say once that the three lines share `COST_SAID_MOST`.
+```cpp
+    if (++cost.lines > (u32)COST_SAID_MOST) return;      // the three lines share this cap: 256 windows
+    op1f_log(3, LOG_FILE, 5, "...", ...);
+    op1f_log(3, LOG_FILE, 7, "eq: metering, 1024 calls: %u cycles on average, %u most", cost_average[3], cost_highest[3]);
+    op1f_log(3, LOG_FILE, 9, "eq: 1024 calls, the most a call by sections 0 to 10: ...", by[0], ...);
+```
+If a separate cap is wanted (say a smaller one for id 9), give it its own count that is not tied to `lines`.
 
-- CONTEXT.md lines 152 and 153 extrapolate the 10-section fade case (HP24 to HP36 with red LP36) to about 77k for the filters alone, with the base's own ~3k on top. That is already close to 80,000.
-- Adding the metering (about 2.4k average) puts the 10-section case at about 82k. The ceiling is 84,000, and the metering's spikes could push a call past it.
-- The unit run never exercised that case. CONTEXT.md line 253 says "the worst case of 10 sections was not seen and the heaviest stretch is shown only by the eq's own lines".
-- The largest sum of the two most figures seen was 76,983. The recorded most was 66,058 for 'eq' (the base's own `effect:` lines), and the stretch with 8 sections had no `effect:` line.
-- The pass rests on the configurations that happened to be played.
+### WR-02: One outlier window disables the "worst window always shows" rule
 
-**Fix:** Before this goes anywhere else, run the heavy case on the unit. That is a fade between HP24 and HP36 on blue with red LP36 and both gain bands at +12 dB, with the page up. Ask Jonah first, because it touches the unit. Raise `cycles` toward 84,000 only from that measurement. Alternatively, cut the metering's cost: meter only while the page is up, or only the band-pass filtered bands, so the declared figure holds. Record the outcome in CONTEXT.md.
-
-### WR-02: Every sprite is unpacked from 4-bit on every frame; the frame function has a 0.09 ms margin on its own pass line
-
-**File:** `eq_page.h:343-352` (`eq_paint_sprite`), called from `eq_paint_animal` at `eq_page.h:366-368` for 4 bands x 3 layers
-**Issue:** CLAUDE.md says the frame function must return quickly. `eq_paint_sprite` calls `eq_unpack4` into `eq_unpacked` for each of up to 12 sprites on every paint, still or moving, with up to 2,850 bytes each. The unit run measured an average of 2.41 ms a call against the 2.5 ms pass line (CONTEXT.md line 255). A page with all four animals at rest already costs about 1.5 ms. CONTEXT.md itself calls the pass "thin", and 28 of 83 windows were above 2.5 ms. The most was 32.95 ms, although part of that is other threads. Nothing in the code bounds the cost, so a larger sprite set or a busier page could break the pass.
-**Fix:** Spend ROM or time less on stills. Options:
-
-- Skip the unpack of a sprite whose cover is all zero outside its bounding rows.
-- Keep the REST poses (the ones drawn most) at 8 bits and the loop poses at 4 bits.
-- Keep the last unpacked sprite id and skip the unpack when the same sprite is painted twice in a row (rare here, so low payoff).
-- Fall back to the trimmed boxes or no accent call for a still animal, as RESEARCH proposed.
-
-Re-measure after any change.
-
-### WR-03: The animal's anchor x is written down twice, and the generator's copy is never used
-
-**File:** `gen_animals.py:47` (`SPOT_X`) and `eq_page.h:327` (`EQ_SPOT_X`)
-**Issue:** `SPOT_X = (172, 228, 282, 334)` in the generator is only asserted for length and named in the docstring. It is not used in rasterisation, in any assert on extents, or in the header it writes. The header comment it writes even names `EQ_SPOT_X`. The real positions live in a hand-edited copy in `eq_page.h`. The docstring says SPOT_X is "the x of the anchor of each band's animal", so anyone who changes the generator's value to move an animal changes nothing, and anyone who changes the header copy gets no check against the generator. The tests use the header's copy, so they cannot catch a drift either.
-**Fix:** Emit `EQ_SPOT_X` from the generator into `eq_animals.h` (generated, so it is never edited by hand) and delete the constant in `eq_page.h`. Or delete `SPOT_X` from `gen_animals.py` and say in its docstring that the anchor x is `eq_page.h`'s.
+**File:** `eq.cpp:553-572` (comment at `eq.cpp:555-559`)
+**Issue:** The comment says a window above every earlier window's whole-call figure is always written, "so the worst window always shows, and a run of quiet windows after a first one cannot hide it". `cost.whole_high` is a running maximum over every window since start, and the whole-call figure includes whatever the unit does during the call, as 07-09 says: an interrupt, a preempting thread, and the first call after `fresh` (`eq_clear`). The first window, or any later one with a spike, sets `whole_high` to a figure that real worst-case windows may never reach again. After that, a window whose genuine worst case is higher than all its genuine predecessors but lower than the spike is written only by a change in `highest[2]` or by the one-in-16 sampling. Plan 07-10 and 07-11 read these lines to judge the declared 80,000 cycles, so an unlogged real maximum is the very figure this rule was added to keep. The first window also always logs (`whole > 0`), which is harmless. The guarantee is stated as unconditional and is not.
+**Fix:** Either weaken the comment to what holds ("a window above the largest of all earlier windows is written"), or track the high per section count so a spike at one count cannot mask another's rise.
+```cpp
+// in cost: u32 whole_high_by[11];
+u32 higher = 0;
+for (u32 i = 0; i < 11u; ++i)
+    if (by[i] > cost.whole_high_by[i]) { cost.whole_high_by[i] = by[i]; higher = 1; }
+```
+A per-count high writes more lines early on, which the 256 cap already bounds.
 
 ## Info
 
-### IN-01: A level's fall never reaches 0, so the stated "-99 reads 0" case cannot follow sound
+### IN-01: The id 5 `sections` figure changed meaning while the comment says the line "stays as it was"
 
-**File:** `eq_react.h:121`
-**Issue:** `level -= level >> 2` stops moving at 3 (3 >> 2 is 0), so after any sound the level settles at 3, not 0. `eq_db_of`'s comment ("-99 for 0") only holds before the first sound. CONTEXT.md notes "very small levels read as low as -147", which is this floor. It is harmless for the strengths because the smallest threshold is 267,165, but the tuning line's "most" figure and its -99 case differ from what the comment implies.
-**Fix:** Either clamp to 0 when below some tiny value (`if (level < 4u) level = 0;`), or reword the comment to say the fall stops at 3.
+**File:** `eq.cpp:553-558, 576`
+**Issue:** `cost_highest[2]` and the `sections` average now come from `e.ran`, which counts a fade's last block with both kinds (10 where version 9's after-the-block count read 8). The id 5 text is unchanged, and the comment says it "stays as it was" for the version 8 unit-run parsers. The text is the same but the figure is not comparable with version 8 and 9 logs at fade ends. The `cost.sections` change test also fires at different moments than before. 07-09's SUMMARY says so; the code comment does not.
+**Fix:** Add a half-line in the comment above `say_cost`: "its sections figure counts a fade's last block with both kinds, as e.ran does, so it can read 2 more than version 9's at a fade's end".
 
-### IN-02: `EqReactIn::off` is filled by the caller and never read
+### IN-02: `say_cost` takes only part of its figures in one snapshot, and writes three lines in one frame
 
-**File:** `eq_react.h:26`, filled at `eq.cpp:621`, and in the tests
-**Issue:** `eq_react_step` and `eq_level_for` read `word`, `kind` and `gain` only. A band held off is hidden through `page.band[b].off` in `eq_animals_fill`, so the field has no consumer. The band's loop keeps running while hidden, and the animal resumes mid-loop when the band comes back on. This is harmless and may be intended, but the dead field suggests an unfinished rule.
-**Fix:** Remove the field, or use it (reset the band's phase to 0 while `off`) and test that.
+**File:** `eq.cpp:561-582`
+**Issue:** `by[]` is copied from `cost_by_highest` at the top, but `cost_average`, `cost_highest` and `cost_average[3]` are read later, as the `op1f_log` arguments. The audio thread may hand over a new window between the two reads, though that is a 1.5 s cadence against a frame function that runs every 17 ms and the chance is tiny. The reader would see an id 9 line from one window beside the id 5 line of the next. The frame function also now makes up to three `op1f_log` calls in one frame where it made two (CLAUDE.md: the frame function returns quickly). Both are an inconsistency in a diagnostic, not a defect in the sound.
+**Fix:** Copy `cost_average[0..3]` and `cost_highest[0..3]` into locals beside `by[]` before the first `op1f_log`, and re-read `cost_handed` after the copy: if it moved, skip the line and take the next one.
 
-### IN-03: No freshness check on the hand-over word; the four words can also come from different windows
+### IN-03: The tests' version 9 figures cannot be reproduced from the repository, and test-only counting sits in a production header
 
-**File:** `eq.cpp:80` (`levels`), `eq.cpp:145` (writer), `eq.cpp:618` (reader)
-**Issue:** `eq_meter_hand` writes the four band words separately and every 16 blocks. The frame function reads each once with no sequence number. Two consequences:
-
-1. The four bands in one frame can come from different windows. That is harmless for animals.
-2. If the host stops calling `eq_process` for the shown place (not shown from the repo either way), the last word stays forever. The frame function would keep the animals moving, and the tuning counters (`eq.cpp:626-628`) would count frozen frames.
-
-The single-word stores themselves are atomic on this core, so there is no torn-word issue. This rests on host behaviour that the repository does not prove. The unit run showed silent and 0 dB bands staying still, so the host does keep calling `eq_process` in the observed cases.
-**Fix:** If it ever matters, add one counter word that `eq_meter_hand` bumps and have the frame function decay the level to 0 when the counter has not moved for a few frames. Otherwise note the assumption in the `levels` comment.
-
-### IN-04: The metering's difference has no checked headroom; `(u32)-d` is undefined at INT_MIN
-
-**File:** `eq_filter.h:517-524` (`eq_meter_peak`)
-**Issue:** `d = x[...] - ref[j]` is a signed subtraction. The comment says it "stays far inside 32 bits" because the sound is held at 2 FS between bands. The hold bounds the input (2^27), not the band's output, which a high-Q or +12 dB band can lift well above it. Test P runs full-scale noise through four +12 dB bands with no wrap, which is good evidence for those settings only. On a wrap the level would read small (a quiet animal under a loud sound), not crash. `(u32)-d` for `INT_MIN` is signed overflow in C++, though it cannot occur at the levels the filters reach.
-**Fix:** Compute the magnitude without negating a signed value: `u32 a = (u32)(x - ref)` after casting both to `u32`, then `if (a > 0x80000000u) a = 0u - a;`. Or keep the code and add a test at the highest-Q settings for HP36 and LP36.
-
-### IN-05: A check that always passes
-
-**File:** `tests_page.cpp:1422`
-**Issue:** `check(label, true, "a flier: its anchor row is %d ...", foot)` prints PASS whatever the anchor is. The branch is chosen by `foot == 108`, so the check asserts nothing for fliers.
-**Fix:** Assert the actual property, for example that the flier's REST ink box straddles `foot` (`rest.y0 < foot && rest.y1 > foot`), or drop the line.
-
-### IN-06: Dead code and one latent parser deviation in the generator
-
-**File:** `gen_animals.py:1195-1199`, `gen_animals.py:178-181`
-**Issue:**
-
-1. The assertion on line 1194 (`n_drawn == len(ANIMALS)`) makes `projected` always equal `total`. The "projected for all animals" clause and its message are dead.
-2. In `Pose.path`, after `Z` the current point is not reset to the start of the subpath, as SVG requires. A relative `m` after `Z` would start from the wrong point. No current drawing has `Z` followed by a lowercase move (checked by search), so it is latent.
-3. Sprites with equal cover bytes at a different offset are stored again (`key` includes position). That costs cover bytes against the 160,000 budget. It is harmless today (130,354 bytes).
-
-**Fix:** Remove the projection clause or keep it only for a partial roster. In `path`, set `x, y` to the subpath's first point on `Z`. Store `at` once per distinct `(w, h, stored)` and point several `EqSprite` entries at it.
-
-### IN-07: An impossible-state guard on generated data
-
-**File:** `eq_page.h:340`
-**Category:** necessity
-**Issue:** `if (sp.w == 0 || sp.h == 0) return;` defends against a zero-size sprite. The generator cannot emit one: `mask_of` (`gen_animals.py:342-355`) returns `None` for an empty layer, otherwise `w = c1 - c0 + 1 >= 1` and `h >= 1`, and `None` becomes `EQ_SPRITE_NONE` which the line above already returns on. The table is const and generated, not data across a trust boundary. It costs two compares per sprite on the frame path. This rests on the generator staying as it is, so it is judgment, not proof.
-**Fix:** Drop the line, or keep it as a one-line assert in `gen_animals.py` (`assert w > 0 and h > 0`) where the invariant is made.
+**File:** `tests.cpp:288-292, 419-428`; `eq_filter.h:476-487`
+**Issue:** `EQ_V9_FADE_SUM`, `EQ_V9_FADE_LEVELS`, `EQ_V9_NOFADE_SUM` and `EQ_V9_GLIDE_SUM` were made against commit 1f73737's sources "in the session scratchpad, never in a repository", with one line added to count sections. They are pinned constants that can only be regenerated by redoing that rebuild, and the file's own comment is the only record. If a later change to the sound is intended, nobody can tell a fault from the intent without the scratchpad. Separately, `eq_worked` is a mutable file-scope counter inside `eq_filt_cached` under `#ifndef __bfin__`, so the Mac tests run a different `eq_filt_cached` from the unit's. It is one add and cannot change the sound, but S. and `fade_part`'s bound check depend on it, and the Blackfin build, which does not define it, is the only build of the unit's path.
+**Fix:** Record in CONTEXT.md or TESTING.md the exact command and sources (commit, the one added line) that make the four constants, as 07-09 started to. For `eq_worked`, a `#define EQ_COUNT_WORKED` set by `tests.cpp` before the include would keep the header's unit path free of the `#ifndef __bfin__` branch.
 
 ---
 
-_Reviewed: 2026-11-27_
+_Reviewed: 2026-11-28_
 _Reviewer: Claude (gsd-code-reviewer)_
 _Depth: standard_
