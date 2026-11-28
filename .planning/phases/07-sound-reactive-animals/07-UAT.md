@@ -1,9 +1,9 @@
 ---
-status: complete
+status: diagnosed
 phase: 07-sound-reactive-animals
 source: [07-01-SUMMARY.md, 07-02-SUMMARY.md, 07-03-SUMMARY.md, 07-04-SUMMARY.md, 07-05-SUMMARY.md, 07-06-SUMMARY.md, 07-07-SUMMARY.md]
 started: 2026-11-28T03:46:04Z
-updated: 2026-11-28T03:56:33.314Z
+updated: 2026-11-28T04:10:48Z
 ---
 
 ## Current Test
@@ -216,5 +216,19 @@ blocked: 0
   reason: "User reported: pass i think. The log (04.20.08 session, eq on the master) shows a most of 87,599 cycles and 11 overs over 6 periods; 10-section periods read 80,863 to 82,091; 87,599 (8 sections) is over the 84,000 ceiling"
   severity: major
   test: 10
-  artifacts: []  # Filled by diagnosis
-  missing: []    # Filled by diagnosis
+  root_cause: "Three causes. (1) eq_block in eq_filter.h, at a fade start (a kind change such as HP24 to HP36), works out both b.c (new kind) and b.o (old kind) with eq_filt_cached: about 5 eq_svf, 5.6k to 6.2k cycles on top of the usual setting up, in the same call that first filters 10 sections (about 70.5k) and meters four bands. The b.o work repeats coefficients b.c already held (and in a back-and-forth the new b.c equals the old b.o). (2) The version 9 metering (eq_meter_take and eq_meter_peak in eq_block) adds about 2.4k a call with four bands running, while recipe.json kept the 80,000 set at version 6 (about 77k estimated) before metering existed: that block is about 78.5k to 79.7k without metering and 81k to 82k with it. (3) The 87,599 at 8 sections is not eq's own work: the base times each call in wall-clock cycles, so interrupts, DMA and memory waits count; eq's own most at 8 sections is about 72k (76k with every filter worked out). It fell during 22 frequency turns and a burst of tape writes."
+  artifacts:
+    - path: "eq_filter.h"
+      issue: "eq_block works out b.c and b.o again at a fade start, in the same call that filters 10 sections and meters four bands; a glide during a fade recomputes both filters every block"
+    - path: "recipe.json"
+      issue: "80,000 cycles declared from the version 6 estimate, before the version 9 metering added about 2.4k a call"
+    - path: "eq.cpp"
+      issue: "sections_run under-reports the last block of a fade (filters 10, reads 8); say_cost's quiet rule hides the cost lines in between"
+  missing:
+    - "At a fade start, hand b.c and c_at over to b.o and o_at (swap them in a back-and-forth) instead of working them out again: about 6k off the fade-start block, to about 75k to 76k"
+    - "Hold b.o at its fade-start coefficients during a fade, so a block does at most one recompute"
+    - "Optionally make the metering cheaper (for example every 8th frame instead of every 4th, about 1.2k saved)"
+    - "Set the declared cycles from a measurement, at most the 84,000 ceiling, and restate the truth as eq's own work: outside spikes like 87,599 cannot be ruled out by any declaration up to the ceiling"
+    - "Fix sections_run for the last block of a fade"
+    - "Version 10 for the behaviour change, and a unit run to measure it (ask Jonah first)"
+  debug_session: ".planning/debug/eq-worst-case-cycles-over-budget.md"
