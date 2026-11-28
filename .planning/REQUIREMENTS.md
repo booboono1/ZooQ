@@ -36,7 +36,7 @@
 
 - [x] **ANIM-01**: One line-art animal per band stands on a dashed ground line in the centre: a whale (blue), tiger (ochre), rabbit (grey) and bird (red)
 - [x] **ANIM-02**: When a band's type changes, its animal changes to one of a similar weight class
-- [ ] **ANIM-03**: The audio thread measures each band's output level into one word per band, and the effect stays within its declared cost
+- [x] **ANIM-03**: The audio thread measures each band's output level into one word per band, and the effect stays within its declared cost
 - [x] **ANIM-04**: Each animal plays a four-frame loop (the whale sprays, the tiger crouches, the rabbit hops, the bird tweets). A louder band gives a stronger reaction, and the timing comes from the frame function's own counter
 - [x] **ANIM-05**: An animal is still when its band is silent or disabled
 
@@ -82,7 +82,7 @@
 | PAGE-06 | Phase 6 | Complete |
 | ANIM-01 | Phase 7 | Complete |
 | ANIM-02 | Phase 7 | Complete |
-| ANIM-03 | Phase 7 | Pending |
+| ANIM-03 | Phase 7 | Complete |
 | ANIM-04 | Phase 7 | Complete |
 | ANIM-05 | Phase 7 | Complete |
 | HOST-01 | Phase 8 | Pending |

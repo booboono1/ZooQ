@@ -95,7 +95,7 @@ Plans:
   2. A boosted band's animal is visibly livelier; silent or disabled bands are still
   3. Metering adds a measured cost and the declared cycles still hold, with 0 overs in the log
   4. The frame time with the animals is measured on the unit
-**Plans**: 6/7 plans executed
+**Plans**: 7/7 plans executed
 Plans:
 **Wave 1**
 - [x] 07-01-PLAN.md — Tracer: blue's sound moves our own whale end to end (metering in eq_block, one word a band, the reaction on now->ms, eq_animals_fill, generated masks, eq_paint_animals); the two-layer rasteriser, the whale's spray, the cover projection and its 4-bit remedy
@@ -116,7 +116,7 @@ Plans:
 - [x] 07-06-PLAN.md — Whole suite, PNG sheets of all 14 and the page states, Jonah approves the drawings and the settings of ours before any unit build (checkpoint)
 
 **Wave 7** *(blocked on Wave 6 completion)*
-- [ ] 07-07-PLAN.md — The v9 unit run by Jonah: the metering's cost, 0 overs, frame time, levels, what he saw, recorded (checkpoint)
+- [x] 07-07-PLAN.md — The v9 unit run by Jonah: the metering's cost, 0 overs, frame time, levels, what he saw, recorded (checkpoint)
 
 **Cross-cutting constraints:** <!-- gsd:generated -->
 - Every earlier check still passes and the pack builds with only op1f_* names
@@ -146,5 +146,5 @@ Phases execute in numeric order: 6 → 7 → 8. Phase 8 could be pulled ahead, b
 | 4. Four bands | — | Complete | 2026-11-26 |
 | 5. Gestures | — | Complete | 2026-11-26 |
 | 6. T3 page (layout N) | 5/5 | Complete    | 2026-11-27 |
-| 7. Sound-reactive animals | 6/7 | In Progress | - |
+| 7. Sound-reactive animals | 7/7 | In Progress | - |
 | 8. fx train hosting | 0/TBD | Not started | - |
