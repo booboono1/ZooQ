@@ -3,17 +3,17 @@ gsd_state_version: "1.0"
 current_phase: 07
 current_phase_name: Sound-reactive animals
 status: executing
-stopped_at: Completed 07-02-PLAN.md
-last_updated: "2026-11-28T01:39:52.515Z"
+stopped_at: Completed 07-03-PLAN.md
+last_updated: "2026-11-28T01:54:55.149Z"
 last_activity: 2026-11-27
 last_activity_desc: Phase 07 execution started
-state_head: 767efceb79ab3f882e72b7620d7d365d679d8b4e
+state_head: 07ab632f8f166f60d1d9c1bf038753b0a49b3356
 progress:
   total_phases: 8
   completed_phases: 6
   total_plans: 17
-  completed_plans: 12
-  percent: 71
+  completed_plans: 13
+  percent: 75
 ---
 
 # Project State
@@ -28,11 +28,11 @@ See: .planning/PROJECT.md (updated 2026-11-27)
 ## Current Position
 
 Phase: 07 (Sound-reactive animals) — EXECUTING
-Plan: 3 of 7
+Plan: 4 of 7
 Status: Ready to execute
 Last activity: 2026-11-27 — Phase 07 execution started
 
-Progress: [███████░░░] 71%
+Progress: [████████░░] 75%
 
 ## Accumulated Context
 
@@ -51,6 +51,9 @@ Decisions are logged in the PROJECT.md Key Decisions table. The ones that affect
 - [Phase 07]: Phase 7 commits are on the branch phase-07-sound-reactive-animals: the commit guard refuses main
 - [Phase 07]: Version 9 is set by plan 07-02 and kept to the unit run at the end of phase 7; plan 07-01's builds were compile and link checks (Jonah keeps or changes this reading at plan 07-06)
 - [Phase 07]: The metering's loops stay as they are: in eq_process they are branch loops of 6 and 10 instructions a frame metered, not hardware loops; their cost is measured in plan 07
+- [Phase 07]: 07-03: COVER_BITS 4 (the four animals and their BIG poses projected 180,863 for 14 at 8 bits, limit 160,000; 90,454 at 4 bits)
+- [Phase 07]: 07-03: the bigger whale and the bigger tiger are moved 2 px apart (BIG_DX) so two bigger animals never touch; the rabbit's shadow is ry 1 on rows 158 to 161
+- [Phase 07]: 07-03: ANIM-02 stays open until plans 04 and 05 draw the ten other animals and the pop
 
 ### Pending Todos
 
@@ -73,8 +76,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-28T01:39:52.393Z
-Stopped at: Completed 07-02-PLAN.md
+Last session: 2026-11-28T01:54:55.024Z
+Stopped at: Completed 07-03-PLAN.md
 Resume file: None
 
 ## Performance Metrics
@@ -83,3 +86,4 @@ Resume file: None
 |------|----------|-------|-------|
 | Phase 07 P01 | 8 min | 2 tasks | 7 files |
 | Phase 07 P02 | 7 min | 2 tasks | 7 files |
+| Phase 07 P03 | 35 min | 3 tasks | 5 files |
