@@ -81,7 +81,7 @@ None yet.
 - The spec doc still says "design only"
 - [Phase 6] Code review WR-01: an expired readout is never cleared, so it shows again after about 24.85 days with the page up. A one-line fix plus a test; still open (06-REVIEW-DISPOSITION.md)
 - [Phase 6] The base's cap of 64 gesture log lines hid the held and shift+click lines in the v8 log
-- Jonah's request: finer frequency turns with acceleration, for every band and type. Not yet in a phase
+- Done outside a phase, version 11 (2026-11-28): finer, accelerated frequency turns, kind on a click, Q on press+turn. Tried on the unit (log 14.05.15): "it felt much better and more natural"
 - [Phase 07] Resolved at plan 07-10's second run (log 12.35.36 shows version 10): the first log had no id 9 line. G-07-10 is not declared closed: the version 10 figures rest on one 10-section window and about 6 s of steps; plan 07-11 takes Jonah's decision on them and on the declared cycles
 
 ## Deferred Items
