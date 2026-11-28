@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 07
 current_phase_name: Sound-reactive animals
 status: executing
-stopped_at: Completed 07-04-PLAN.md
-last_updated: "2026-11-28T02:10:38.679Z"
+stopped_at: Completed 07-05-PLAN.md
+last_updated: "2026-11-28T02:25:01.111Z"
 last_activity: 2026-11-27
 last_activity_desc: Phase 07 execution started
-state_head: 8fc076224c41fdb85eb4501c4d458b6841c7fe04
+state_head: e7755f180e004c7eb6e1e0b7c160adb332cf599d
 progress:
   total_phases: 8
   completed_phases: 6
   total_plans: 17
-  completed_plans: 14
+  completed_plans: 15
   percent: 75
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-11-27)
 ## Current Position
 
 Phase: 07 (Sound-reactive animals) — EXECUTING
-Plan: 5 of 7
+Plan: 6 of 7
 Status: Ready to execute
 Last activity: 2026-11-27 — Phase 07 execution started
 
@@ -57,6 +57,9 @@ Decisions are logged in the PROJECT.md Key Decisions table. The ones that affect
 - [Phase 07]: 07-04: the pop (EQ_POP_MS 70) is set by one eq_react_turn call in take_gestures; a popping band holds its loop phase at rest so the loop begins again from rest after 210 ms; HP 6 to HP 12 pops (RESEARCH OQ5, Jonah confirms at plan 06)
 - [Phase 07]: 07-04: the rhino's body drop (1, 1, 2 px) is made in the drawing with the feet fixed, not by pose dy; the bear is turned about its hips with the hind legs planted
 - [Phase 07]: 07-04: COVER_BITS stays 4: nine animals 78,515 cover bytes, projected 122,135 for 14 (limit 160,000); the pack is 125,456 bytes
+- [Phase 07]: 07-05: all 14 animals drawn; COVER_BITS stays 4 with 130,354 cover bytes for the roster (limit 160,000, not raised); the pack is 178,208 bytes
+- [Phase 07]: 07-05: the squirrel's BIG pose sits 3 px left (BIG_DX) and the bat is scale 0.76 so grey's animals stay clear of red's fliers and within 1.5 times the bird's width
+- [Phase 07]: 07-05: the generator refuses a roster with any animal or pose undrawn (REST, nine loop poses, two pops, BIG exactly for the six with gain)
 
 ### Pending Todos
 
@@ -79,8 +82,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-28T02:10:38.541Z
-Stopped at: Completed 07-04-PLAN.md
+Last session: 2026-11-28T02:25:00.975Z
+Stopped at: Completed 07-05-PLAN.md
 Resume file: None
 
 ## Performance Metrics
@@ -91,3 +94,4 @@ Resume file: None
 | Phase 07 P02 | 7 min | 2 tasks | 7 files |
 | Phase 07 P03 | 35 min | 3 tasks | 5 files |
 | Phase 07 P04 | about 1.5 hours | 3 tasks | 5 files |
+| Phase 07 P05 | 25 min | 3 tasks | 3 files |

@@ -95,7 +95,7 @@ Plans:
   2. A boosted band's animal is visibly livelier; silent or disabled bands are still
   3. Metering adds a measured cost and the declared cycles still hold, with 0 overs in the log
   4. The frame time with the animals is measured on the unit
-**Plans**: 4/7 plans executed
+**Plans**: 5/7 plans executed
 Plans:
 **Wave 1**
 - [x] 07-01-PLAN.md — Tracer: blue's sound moves our own whale end to end (metering in eq_block, one word a band, the reaction on now->ms, eq_animals_fill, generated masks, eq_paint_animals); the two-layer rasteriser, the whale's spray, the cover projection and its 4-bit remedy
@@ -110,7 +110,7 @@ Plans:
 - [x] 07-04-PLAN.md — Blue's and ochre's swaps (tracer: HP 6 pops the elephant in): elephant, rhino, zebra, lion, bear, and the pop for every animal
 
 **Wave 5** *(blocked on Wave 4 completion)*
-- [ ] 07-05-PLAN.md — Grey's and red's swaps (tracer: the hedgehog): hedgehog, cat, squirrel, bat, butterfly; the generator enforces the whole roster
+- [x] 07-05-PLAN.md — Grey's and red's swaps (tracer: the hedgehog): hedgehog, cat, squirrel, bat, butterfly; the generator enforces the whole roster
 
 **Wave 6** *(blocked on Wave 5 completion)*
 - [ ] 07-06-PLAN.md — Whole suite, PNG sheets of all 14 and the page states, Jonah approves the drawings and the settings of ours before any unit build (checkpoint)
@@ -146,5 +146,5 @@ Phases execute in numeric order: 6 → 7 → 8. Phase 8 could be pulled ahead, b
 | 4. Four bands | — | Complete | 2026-11-26 |
 | 5. Gestures | — | Complete | 2026-11-26 |
 | 6. T3 page (layout N) | 5/5 | Complete    | 2026-11-27 |
-| 7. Sound-reactive animals | 4/7 | In Progress | - |
+| 7. Sound-reactive animals | 5/7 | In Progress | - |
 | 8. fx train hosting | 0/TBD | Not started | - |
