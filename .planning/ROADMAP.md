@@ -93,7 +93,7 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. A whale, tiger, rabbit and bird stand on a dashed ground line and swap within their weight class on a type change
   2. A boosted band's animal is visibly livelier; silent or disabled bands are still
-  3. Metering adds a measured cost and the declared cycles still hold, with 0 overs in the log
+  3. Metering adds a measured cost and the declared cycles still hold: under the worst case the eq's own most call plus the quiet residual stays within the declared 80,000, and overs in the base's lines are recorded with whether the eq's figures account for them (as revised 2026-11-28, Jonah)
   4. The frame time with the animals is measured on the unit
 **Plans**: 10/11 plans executed (7 executed; 07-08 to 07-11 address UAT gap G-07-10)
 Plans:

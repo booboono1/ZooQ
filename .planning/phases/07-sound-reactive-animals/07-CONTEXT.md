@@ -54,6 +54,10 @@ anything on the corners beyond what Phase 6 decided.
 - **D-08:** The metering must stay within ANIM-03: one word per band handed to the frame function, no float, no
   division by a variable, no 64-bit multiply. Its cost is measured on the unit and the declared 80,000 cycles must still
   hold, with 0 overs.
+  (as revised 2026-11-28, Jonah: keep-80000-restate) Under the worst case, the eq's own most call (the id 9 line)
+  plus the quiet residual stays within the declared 80,000; overs in the base's lines are recorded, with whether the
+  eq's figures account for them. The base times the whole call in wall-clock cycles, so outside spikes land in it and
+  no declaration up to 84,000 can promise 0 overs. Figures: 75,168 + 1,004 = 76,172 on the version 10 log, 0 overs.
 
 ### How loudness shows
 - **D-09:** Louder means a bigger move at a steady tempo: a taller spray, a deeper crouch, a higher hop, more notes,
