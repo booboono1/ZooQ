@@ -3,17 +3,17 @@ gsd_state_version: "1.0"
 current_phase: 07
 current_phase_name: Sound-reactive animals
 status: executing
-stopped_at: Completed 07-01-PLAN.md
-last_updated: "2026-11-27T22:12:09.910Z"
+stopped_at: Completed 07-02-PLAN.md
+last_updated: "2026-11-28T01:39:52.515Z"
 last_activity: 2026-11-27
 last_activity_desc: Phase 07 execution started
-state_head: 607010b6cf53d170dc4669cc4a345b36e5534fa8
+state_head: 767efceb79ab3f882e72b7620d7d365d679d8b4e
 progress:
   total_phases: 8
   completed_phases: 6
   total_plans: 17
-  completed_plans: 11
-  percent: 65
+  completed_plans: 12
+  percent: 71
 ---
 
 # Project State
@@ -28,11 +28,11 @@ See: .planning/PROJECT.md (updated 2026-11-27)
 ## Current Position
 
 Phase: 07 (Sound-reactive animals) — EXECUTING
-Plan: 2 of 7
+Plan: 3 of 7
 Status: Ready to execute
 Last activity: 2026-11-27 — Phase 07 execution started
 
-Progress: [███████░░░] 65%
+Progress: [███████░░░] 71%
 
 ## Accumulated Context
 
@@ -49,6 +49,8 @@ Decisions are logged in the PROJECT.md Key Decisions table. The ones that affect
 - [Phase 07]: The metering lives in eq_block (every fourth frame, rotating start, 16-block window, one volatile word a band a place); the sound stays bit-identical to version 8's; eq_process LINK 408
 - [Phase 07]: Cover budget: the whale alone 4,524 bytes, projection 63,336 for 14 animals (limit 160,000), COVER_BITS stays 8; the 4-bit remedy is built and tested
 - [Phase 07]: Phase 7 commits are on the branch phase-07-sound-reactive-animals: the commit guard refuses main
+- [Phase 07]: Version 9 is set by plan 07-02 and kept to the unit run at the end of phase 7; plan 07-01's builds were compile and link checks (Jonah keeps or changes this reading at plan 07-06)
+- [Phase 07]: The metering's loops stay as they are: in eq_process they are branch loops of 6 and 10 instructions a frame metered, not hardware loops; their cost is measured in plan 07
 
 ### Pending Todos
 
@@ -71,8 +73,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-27T22:12:09.761Z
-Stopped at: Completed 07-01-PLAN.md
+Last session: 2026-11-28T01:39:52.393Z
+Stopped at: Completed 07-02-PLAN.md
 Resume file: None
 
 ## Performance Metrics
@@ -80,3 +82,4 @@ Resume file: None
 | Plan | Duration | Tasks | Files |
 |------|----------|-------|-------|
 | Phase 07 P01 | 8 min | 2 tasks | 7 files |
+| Phase 07 P02 | 7 min | 2 tasks | 7 files |
