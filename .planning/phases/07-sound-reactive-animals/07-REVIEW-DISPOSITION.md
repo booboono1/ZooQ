@@ -6,49 +6,46 @@ findings:
   - id: WR-01
     severity: warning
     disposition: open
-    title: "Declared 80,000 cycles was not re-shown for the worst case after the metering was added"
+    title: "`WHOLE_SAID_MOST` and `whole_lines` (and `METER_SAID_MOST`) are caps that can never fire"
   - id: WR-02
     severity: warning
     disposition: open
-    title: "Every sprite is unpacked from 4-bit on every frame; the frame function has a 0.09 ms margin on its own pass line"
-  - id: WR-03
-    severity: warning
-    disposition: open
-    title: "The animal's anchor x is written down twice, and the generator's copy is never used"
+    title: "One outlier window disables the \"worst window always shows\" rule"
   - id: IN-01
     severity: info
     disposition: open
-    title: "A level's fall never reaches 0, so the stated \"-99 reads 0\" case cannot follow sound"
+    title: "The id 5 `sections` figure changed meaning while the comment says the line \"stays as it was\""
   - id: IN-02
     severity: info
     disposition: open
-    title: "`EqReactIn::off` is filled by the caller and never read"
+    title: "`say_cost` takes only part of its figures in one snapshot, and writes three lines in one frame"
   - id: IN-03
     severity: info
     disposition: open
-    title: "No freshness check on the hand-over word; the four words can also come from different windows"
-  - id: IN-04
-    severity: info
-    disposition: open
-    title: "The metering's difference has no checked headroom; `(u32)-d` is undefined at INT_MIN"
-  - id: IN-05
-    severity: info
-    disposition: open
-    title: "A check that always passes"
-  - id: IN-06
-    severity: info
-    disposition: open
-    title: "Dead code and one latent parser deviation in the generator"
-  - id: IN-07
-    severity: info
-    disposition: open
-    title: "An impossible-state guard on generated data"
-open: 10
-total: 10
-recorded: 2026-11-28T03:41:37Z
+    title: "The tests' version 9 figures cannot be reproduced from the repository, and test-only counting sits in a production header"
+open: 5
+total: 5
+recorded: 2026-11-28
 ---
 
 # Phase 07: Code Review Disposition
+
+Round 2 (2026-11-28): the review of the G-07-10 gap closure (plans 07-08 and 07-09, diff base 3d69ce8). 07-REVIEW.md now holds this round's report.
+
+| Finding | Severity | Disposition | Source |
+|---------|----------|-------------|--------|
+| WR-01 | warning | open | - |
+| WR-02 | warning | open | - |
+| IN-01 | info | open | - |
+| IN-02 | info | open | - |
+| IN-03 | info | open | - |
+
+Dispositions: `open` (recorded, not yet triaged), `fixed`, `skipped`, `deferred`.
+Set `deferred` by hand and put the reason in the Source cell; both are preserved.
+
+## Round 1 (2026-11-27), kept as history
+
+These rows refer to the earlier round's report, which 07-REVIEW.md replaced in round 2 (its text is in git at commit 3d69ce8).
 
 | Finding | Severity | Disposition | Source |
 |---------|----------|-------------|--------|
@@ -63,5 +60,3 @@ recorded: 2026-11-28T03:41:37Z
 | IN-06 | info | open | - |
 | IN-07 | info | open | - |
 
-Dispositions: `open` (recorded, not yet triaged), `fixed`, `skipped`, `deferred`.
-Set `deferred` by hand and put the reason in the Source cell; both are preserved.
