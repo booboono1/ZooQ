@@ -95,7 +95,7 @@ Plans:
   2. A boosted band's animal is visibly livelier; silent or disabled bands are still
   3. Metering adds a measured cost and the declared cycles still hold: under the worst case the eq's own most call plus the quiet residual stays within the declared 80,000, and overs in the base's lines are recorded with whether the eq's figures account for them (as revised 2026-11-28, Jonah)
   4. The frame time with the animals is measured on the unit
-**Plans**: 10/11 plans executed (7 executed; 07-08 to 07-11 address UAT gap G-07-10)
+**Plans**: 11/11 plans executed (7 executed; 07-08 to 07-11 address UAT gap G-07-10)
 Plans:
 **Wave 1**
 - [x] 07-01-PLAN.md — Tracer: blue's sound moves our own whale end to end (metering in eq_block, one word a band, the reaction on now->ms, eq_animals_fill, generated masks, eq_paint_animals); the two-layer rasteriser, the whale's spray, the cover projection and its 4-bit remedy
@@ -128,7 +128,7 @@ Plans:
 - [x] 07-10-PLAN.md — The v10 worst-case unit run by Jonah: the base's figures, the eq's own by section count, the residual and outside spikes, how the fades sound, recorded (checkpoint)
 
 **Wave 11** *(blocked on Wave 10 completion)*
-- [ ] 07-11-PLAN.md — Jonah decides the declared cycles (at most 84,000, from the measured figure) and how the truth reads; recorded and applied (checkpoint)
+- [x] 07-11-PLAN.md — Jonah decides the declared cycles (at most 84,000, from the measured figure) and how the truth reads; recorded and applied (checkpoint)
 
 **Cross-cutting constraints:** <!-- gsd:generated -->
 - Every earlier check still passes and the pack builds with only op1f_* names
@@ -158,5 +158,5 @@ Phases execute in numeric order: 6 → 7 → 8. Phase 8 could be pulled ahead, b
 | 4. Four bands | — | Complete | 2026-11-26 |
 | 5. Gestures | — | Complete | 2026-11-26 |
 | 6. T3 page (layout N) | 5/5 | Complete    | 2026-11-27 |
-| 7. Sound-reactive animals | 10/11 | In Progress | - |
+| 7. Sound-reactive animals | 11/11 | In Progress | - |
 | 8. fx train hosting | 0/TBD | Not started | - |

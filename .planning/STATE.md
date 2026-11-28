@@ -2,17 +2,17 @@
 gsd_state_version: "1.0"
 current_phase: 07
 current_phase_name: Sound-reactive animals
-status: executing
-stopped_at: Completed 07-10-PLAN.md
-last_updated: "2026-11-28T12:19:54.546Z"
+status: verifying
+stopped_at: Completed 07-11-PLAN.md
+last_updated: "2026-11-28T12:23:55.849Z"
 last_activity: 2026-11-28
 last_activity_desc: Phase 07 execution started
-state_head: aa5dadababf9ebbcc215d09f870ac905da38f616
+state_head: 23fbc0feb0ae2cb89d7dfbf2aee571021bc6a842
 progress:
   total_phases: 8
   completed_phases: 6
   total_plans: 21
-  completed_plans: 20
+  completed_plans: 21
   percent: 75
 ---
 
@@ -29,7 +29,7 @@ See: .planning/PROJECT.md (updated 2026-11-27)
 
 Phase: 07 (Sound-reactive animals) — EXECUTING
 Plan: 11 of 11
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-11-28 — Phase 07 execution started
 
 Progress: [████████░░] 75%
@@ -68,6 +68,7 @@ Decisions are logged in the PROJECT.md Key Decisions table. The ones that affect
 - [Phase 07]: 07-09: the metering is written out straight (2 and 6 instructions a frame metered against version 9's 6 and 10 by 07-02's count); the levels stay bit-identical; eq_process LINK 408, sizeof(Eq) 2,596, the pack 179,108 bytes (bf9d0af7), not tried on the unit
 - [Phase 07]: 07-10: the log sent for the version 10 run (12.16.57) has no id 9 line, so it is not shown to be version 10 (metering matches version 9's); recorded in CONTEXT.md as such, no 'eq v10' row; G-07-10 neither closed nor tested; what Jonah heard at step 5 not stated
 - [Phase 07]: 07-10: second run (log 12.35.36) is version 10: base most 64,489 with 0 over, the eq's own most at 10 sections 75,168 (1 window), metering 1,295 to 1,335; Jonah heard 'smooth, same as version 9 both ways'; G-07-10 not declared closed (one 10-section window, about 6 s of steps), plan 07-11 decides
+- [Phase 07]: Declared cycles and overs (G-07-10): Jonah answered keep-80000-restate; 80,000 stays declared (version 10), the truth is the eq's own worst case (id 9 most 75,168 plus residual 1,004 = 76,172 within 80,000), overs in the base's lines recorded with whether the eq accounts for them; G-07-10 closed on the version 10 log
 
 ### Pending Todos
 
@@ -91,8 +92,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-28T12:19:54.331Z
-Stopped at: Completed 07-10-PLAN.md
+Last session: 2026-11-28T12:23:55.656Z
+Stopped at: Completed 07-11-PLAN.md
 Resume file: None
 
 ## Performance Metrics
@@ -109,3 +110,4 @@ Resume file: None
 | Phase 07 P08 | three sessions, 06:10 to 06:29 on the last | 3 tasks | 5 files |
 | Phase 07 P09 | one session, not timed as a run | 3 tasks | 5 files |
 | Phase 07 P10 | 2 tries | 2 tasks | 1 files |
+| Phase 07 P11 | 15min | 2 tasks | 3 files |
