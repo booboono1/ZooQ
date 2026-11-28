@@ -137,7 +137,7 @@ None.
 
 ## Threat Flags
 
-None: no new network, auth or file surface; the change is one condition-free swap in `eq_block`'s fade start.
+None: no new network, auth or file surface; the change is one swap of two filters in `eq_block`'s fade start.
 
 ## What this is not
 

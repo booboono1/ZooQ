@@ -95,7 +95,7 @@ Plans:
   2. A boosted band's animal is visibly livelier; silent or disabled bands are still
   3. Metering adds a measured cost and the declared cycles still hold, with 0 overs in the log
   4. The frame time with the animals is measured on the unit
-**Plans**: 11 plans (7 executed; 07-08 to 07-11 address UAT gap G-07-10)
+**Plans**: 8/11 plans executed (7 executed; 07-08 to 07-11 address UAT gap G-07-10)
 Plans:
 **Wave 1**
 - [x] 07-01-PLAN.md — Tracer: blue's sound moves our own whale end to end (metering in eq_block, one word a band, the reaction on now->ms, eq_animals_fill, generated masks, eq_paint_animals); the two-layer rasteriser, the whale's spray, the cover projection and its 4-bit remedy
@@ -119,7 +119,7 @@ Plans:
 - [x] 07-07-PLAN.md — The v9 unit run by Jonah: the metering's cost, 0 overs, frame time, levels, what he saw, recorded (checkpoint)
 
 **Wave 8** *(gap G-07-10; blocked on Wave 7 completion)*
-- [ ] 07-08-PLAN.md — Tracer: a fade start trades the band's two filters instead of working both out again (bit-identical to version 9); version 10; Jonah decides whether the old kind's filter is held through its fade, then that is built (checkpoint)
+- [x] 07-08-PLAN.md — Tracer: a fade start trades the band's two filters instead of working both out again (bit-identical to version 9); version 10; Jonah decides whether the old kind's filter is held through its fade, then that is built (checkpoint)
 
 **Wave 9** *(blocked on Wave 8 completion)*
 - [ ] 07-09-PLAN.md — Tracer: the eq's own most call by section count on log line id 9, a fade's last block counted right, the worst window always logged; the metering written out straight with the same levels; version 10 recorded
@@ -158,5 +158,5 @@ Phases execute in numeric order: 6 → 7 → 8. Phase 8 could be pulled ahead, b
 | 4. Four bands | — | Complete | 2026-11-26 |
 | 5. Gestures | — | Complete | 2026-11-26 |
 | 6. T3 page (layout N) | 5/5 | Complete    | 2026-11-27 |
-| 7. Sound-reactive animals | 7/11 | In Progress | - |
+| 7. Sound-reactive animals | 8/11 | In Progress | - |
 | 8. fx train hosting | 0/TBD | Not started | - |

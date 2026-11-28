@@ -2,17 +2,17 @@
 gsd_state_version: "1.0"
 current_phase: 07
 current_phase_name: Sound-reactive animals
-status: verifying
-stopped_at: Completed 07-07-PLAN.md
-last_updated: "2026-11-28T03:35:43.580Z"
-last_activity: 2026-11-27
+status: executing
+stopped_at: Completed 07-08-PLAN.md
+last_updated: "2026-11-28T11:30:02.373Z"
+last_activity: 2026-11-28
 last_activity_desc: Phase 07 execution started
-state_head: e9d802a9dbde081a7497d04dc4f0220ea6f0d97b
+state_head: 9131c94fdb2ce4b8c7903b66d0edd14ebf6332cb
 progress:
   total_phases: 8
   completed_phases: 6
-  total_plans: 17
-  completed_plans: 17
+  total_plans: 21
+  completed_plans: 18
   percent: 75
 ---
 
@@ -28,9 +28,9 @@ See: .planning/PROJECT.md (updated 2026-11-27)
 ## Current Position
 
 Phase: 07 (Sound-reactive animals) — EXECUTING
-Plan: 7 of 7
-Status: Phase complete — ready for verification
-Last activity: 2026-11-27 — Phase 07 execution started
+Plan: 9 of 11
+Status: Ready to execute
+Last activity: 2026-11-28 — Phase 07 execution started
 
 Progress: [████████░░] 75%
 
@@ -62,6 +62,8 @@ Decisions are logged in the PROJECT.md Key Decisions table. The ones that affect
 - [Phase 07]: 07-05: the generator refuses a roster with any animal or pose undrawn (REST, nine loop poses, two pops, BIG exactly for the six with gain)
 - [Phase 07]: Plan 07-06: Jonah answered as-previewed on the animals; all 12 settings stay, nothing redrawn; whale/lion touch known and accepted, not fixed; version 9 is the pack to copy (178,208 bytes, SHA-256 b4232047...)
 - [Phase 07]: 07-07: frame-call windows count as page-up only when wholly inside a page-up stretch; no threshold change asked for after the v9 run (EQ_T3 question offered to Jonah as a possible version 10)
+- [Phase 07]: 07-08: trade only. Jonah approved the hold, T. smooth failed on the Mac (0.0701 vs 0.0413, 1.70x against 1.1x), and he chose trade-only (2026-11-28); version 10's sound is version 9's bit for bit
+- [Phase 07]: 07-08: the Smoothing row is back to version 9's wording; the hold row in CONTEXT.md is marked withdrawn
 
 ### Pending Todos
 
@@ -84,8 +86,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-28T03:35:43.440Z
-Stopped at: Completed 07-07-PLAN.md
+Last session: 2026-11-28T11:30:02.177Z
+Stopped at: Completed 07-08-PLAN.md
 Resume file: None
 
 ## Performance Metrics
@@ -99,3 +101,4 @@ Resume file: None
 | Phase 07 P05 | 25 min | 3 tasks | 3 files |
 | Phase 07 P06 | two sessions | 3 tasks | 3 files |
 | Phase 07 P07 | not timed | 2 tasks | 1 files |
+| Phase 07 P08 | three sessions, 06:10 to 06:29 on the last | 3 tasks | 5 files |
