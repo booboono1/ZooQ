@@ -4,7 +4,7 @@
 ```bash
 clang++ -std=c++14 -O2 -Wall -o /tmp/eq_tests /Users/jonah/open-field-eq/tests.cpp && /tmp/eq_tests
 ```
-25 checks (A–M), about 7 s. They cover coefficient accuracy, gain accuracy, no wraps with full-scale square and noise, exact silence, frequency jumps every block, the HP/LP36 extreme at 30 Hz, type-change crossfades, glides, curves of every kind against the reference, 402 random four-band settings, one band fading at a time, and skipping idle 0 dB bands.
+25 checks (A–M), about 7 s. They cover coefficient accuracy, gain accuracy, no wraps with full-scale square and noise, exact silence, frequency jumps every block, the HP/LP36 extreme at 30 Hz, type-change crossfades, glides, curves of every kind against the reference, 402 random four-band settings, one band fading at a time, and skipping idle 0 dB bands. From step 7 on N. to R. check the metering against the double reference (every kind, neighbouring bands after the hold, what reads 0, tones at fs/4 and fs/8, the output bit-identical to version 8's by `EQ_V8_SUM`, `sizeof(Eq)` at most 4096, the 16-block window). The version 8 checksum program stays in the session scratchpad, never in a repository.
 
 The page code (`eq_page.h`, with the glyphs of `eq_glyphs.h`) is tested by `tests_page.cpp`, through a Mac sink that blends with the base's own rule:
 ```bash
@@ -14,7 +14,7 @@ Add `--preview DIR` (DIR in the session scratchpad directory, never in a reposit
 ```bash
 clang++ -std=c++11 -Wall -Werror -fsyntax-only /Users/jonah/open-field-eq/tests_page.cpp
 ```
-`gen_glyphs.py` writes `eq_glyphs.h` the same way every run (`python3.12 -I gen_glyphs.py`, then `cmp` against a copy). A Mac pass or a preview says nothing of how the page looks or runs on the unit.
+`gen_glyphs.py` writes `eq_glyphs.h` the same way every run (`python3.12 -I gen_glyphs.py`, then `cmp` against a copy). `gen_animals.py` does the same for `eq_animals.h`: `python3.12 -I gen_animals.py`, then `cmp` against a copy kept in the session scratchpad (never in /tmp or a repository); it writes `eq_animals.h` the same way every run. Its last line is the projection: the cover bytes so far and the projection for all 14 animals against the limit of 160,000. `tests_page.cpp` has the letter S for the animals (S. end to end first: blue's sound moves the whale; S. whale; S. unpack, the 4-bit cover form), and `--preview DIR` also writes one sheet a drawn animal (`animal-NAME.ppm`). A Mac pass or a preview says nothing of how the page looks or runs on the unit.
 
 ## Build checks (from /Users/jonah/open-field)
 - `bfin-elf-objdump -t build/eq.cpp.o | grep UND`: only `op1f_*` names
